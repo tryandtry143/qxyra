@@ -109,20 +109,20 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <span className="text-4xl text-amber-400/80 mb-2">⚜️</span>
               <p className="text-white font-serif text-lg font-light">Your shopping bag is empty.</p>
               <p className="text-gray-400 text-xs max-w-xs font-light leading-relaxed">
-                Discover our curated extraits, bespoke tailoring, and evening silhouettes.
+                Discover our 280–340gsm heavyweight boxy tees, vintage washes, and structured drops.
               </p>
               <button 
                 onClick={onClose}
                 className="mt-4 px-6 py-2.5 bg-amber-400 text-black text-xs uppercase tracking-[0.18em] font-semibold rounded hover:bg-amber-300 transition-colors shadow"
               >
-                Explore The Collections
+                Explore Boxy Drops
               </button>
             </div>
           ) : (
             <div className="space-y-4">
               {items.map((item) => {
                 const price = item.product.salePrice || item.variant.price || item.product.basePrice;
-                const primaryImage = item.product.images?.[0]?.url || '/images/hero.jpg';
+                const primaryImage = item.product.images?.[0]?.url || '/images/tees_hero_boxy.jpg';
 
                 return (
                   <div key={item.id} className="flex gap-4 items-start p-3.5 rounded-xl bg-[#0F1524] border border-white/5 group">

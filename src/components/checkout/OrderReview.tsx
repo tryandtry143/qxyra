@@ -60,7 +60,7 @@ export function OrderReview({ onPlaceOrder, shippingData, isSubmitting }: OrderR
                 : item.product.lkrPrice);
             const itemTotal = unitPrice * item.quantity;
             const lkrItemTotal = lkrUnit != null ? lkrUnit * item.quantity : undefined;
-            const primaryImg = item.product.images?.[0]?.url || '/images/watch_luxury.jpg';
+            const primaryImg = item.product.images?.[0]?.url || '/images/tees_hero_boxy.jpg';
 
             return (
               <div key={item.id} className="p-4 sm:p-5 flex items-center gap-4">

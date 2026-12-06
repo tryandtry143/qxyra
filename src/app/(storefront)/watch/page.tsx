@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
-export default function WatchRedirectPage() {
-  redirect('/watches');
+export default function LegacyWatchRedirectPage() {
+  permanentRedirect('/tees');
 }

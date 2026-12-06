@@ -14,7 +14,7 @@ export default function AccountLayout({
   
   const [user, setUser] = useState({
     name: 'Client Account',
-    email: 'client@methmimobilepvtltd.lk',
+    email: 'client@qxyra.com',
   });
 
   useEffect(() => {

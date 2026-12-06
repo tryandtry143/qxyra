@@ -19,7 +19,7 @@ export function CategoryShowcase() {
           {categories.slice(0, 6).map((category) => (
             <Link 
               key={category.id} 
-              href={`/categories/${category.slug}`}
+              href={`/tees?fit=${category.slug}`}
               className="group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block border border-gray-100"
             >
               {/* Category Background Image */}

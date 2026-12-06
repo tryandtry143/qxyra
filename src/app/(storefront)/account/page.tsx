@@ -32,7 +32,7 @@ export default function AccountOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-heading text-3xl mb-2">Welcome to your Methmi Mobile Account</h1>
+        <h1 className="font-heading text-3xl mb-2">Welcome to your QXYRA Client Account</h1>
         <p className="text-gray-600">Here is a quick overview of your orders and profile.</p>
       </div>
 

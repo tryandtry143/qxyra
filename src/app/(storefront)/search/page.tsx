@@ -1,39 +1,41 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { Breadcrumb } from '@/components/layout';
 import { ProductGrid, ProductSort } from '@/components/product';
+import { useProductStore } from '@/store/productStore';
 import { products as initialProducts } from '@/lib/mock-data';
-import { SortOption, Product } from '@/types';
+import { SortOption } from '@/types';
 
 function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get('q') || '';
-  
-  const [productsList, setProductsList] = useState<Product[]>(initialProducts);
+  const storeProducts = useProductStore((s) => s.products);
+  const [mounted, setMounted] = useState(false);
   const [sort, setSort] = useState<SortOption>('newest');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('methmi_products_list');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        const list: Product[] = Array.isArray(parsed) ? parsed : parsed?.state?.products || [];
-        if (list.length > 0) setProductsList(list);
-      }
-    } catch (e) {
-      console.error(e);
-    }
+    setMounted(true);
   }, []);
 
+  const productsList = useMemo(
+    () => (mounted ? storeProducts : initialProducts),
+    [mounted, storeProducts]
+  );
+
   const filteredProducts = useMemo(() => {
-    let result = productsList.filter(p => (p.isActive ?? true) && (
-      p.name.toLowerCase().includes(query.toLowerCase()) || 
-      p.description.toLowerCase().includes(query.toLowerCase())
-    ));
+    const q = query.trim().toLowerCase();
+    const result = productsList.filter(
+      (p) =>
+        (p.isActive ?? true) &&
+        (!q ||
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.categoryId.toLowerCase().includes(q))
+    );
 
     switch (sort) {
       case 'price_asc':
@@ -57,17 +59,22 @@ function SearchContent() {
   }, [productsList, query, sort]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Search', href: `/search?q=${query}` }]} />
-      
-      <div className="mt-8 mb-12">
-        <h1 className="font-heading text-4xl font-medium text-brand-black">
-          Search results for "{query}"
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[70vh]">
+      <Breadcrumb
+        items={[
+          { label: 'Home', href: '/' },
+          { label: query ? `Search: ${query}` : 'Search Drops', href: `/search?q=${query}` },
+        ]}
+      />
+
+      <div className="mt-8 mb-8">
+        <h1 className="font-serif text-3xl sm:text-4xl font-light text-slate-900 dark:text-white">
+          {query ? `Search results for "${query}"` : 'Search Streetwear Drops'}
         </h1>
       </div>
 
       <div className="flex flex-col gap-8">
-        <ProductSort 
+        <ProductSort
           totalProducts={filteredProducts.length}
           sort={sort}
           onSortChange={setSort}
@@ -75,22 +82,25 @@ function SearchContent() {
           onViewModeChange={setViewMode}
           onMobileFiltersClick={() => {}}
         />
-        
+
         {filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 px-4 bg-brand-gray-50 rounded border border-brand-gray-100 text-center">
-            <span className="text-4xl mb-4 text-brand-gray-300">🔍</span>
-            <h3 className="font-heading text-xl font-medium text-brand-black mb-2">
-              No products found for "{query}"
+          <div className="flex flex-col items-center justify-center py-16 px-4 bg-white dark:bg-[#0D1017] rounded-2xl border border-dashed border-stone-300 dark:border-amber-500/25 text-center space-y-3">
+            <span className="text-3xl text-amber-500">✦</span>
+            <h3 className="font-serif text-2xl font-light text-slate-900 dark:text-white">
+              {query ? `No tees found matching "${query}"` : 'Drop 01 Streetwear Catalog Incoming'}
             </h3>
-            <p className="text-brand-gray-500 max-w-md">
-              Try checking your spelling or using more general terms.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-gray-400 max-w-md">
+              Explore our signature boxy silhouettes and interactive GSM &amp; Size Fit Studio while new pieces are cataloged.
             </p>
+            <Link
+              href="/tees"
+              className="mt-2 px-6 py-2.5 rounded-xl bg-amber-400 text-black text-xs uppercase tracking-[0.18em] font-semibold hover:bg-amber-300 transition-colors"
+            >
+              Browse Boxy Tees →
+            </Link>
           </div>
         ) : (
-          <ProductGrid 
-            products={filteredProducts}
-            viewMode={viewMode}
-          />
+          <ProductGrid products={filteredProducts} viewMode={viewMode} />
         )}
       </div>
     </div>
@@ -99,7 +109,7 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="p-16 text-center text-brand-gray-500">Loading search results...</div>}>
+    <Suspense fallback={<div className="py-24 text-center text-amber-400 font-serif">Searching Drops...</div>}>
       <SearchContent />
     </Suspense>
   );

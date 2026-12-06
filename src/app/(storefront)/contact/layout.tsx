@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
+import { BRAND_NAME } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Methmi Mobile (Pvt) Ltd',
-  description: 'Contact Methmi Mobile (Pvt) Ltd customer care and showroom support for assistance, inquiries, or feedback.',
+  title: `Client Concierge & Contact | ${BRAND_NAME}`,
+  description: `Connect with the ${BRAND_NAME} streetwear client desk for sizing advice, delivery updates, and limited drop inquiries.`,
 };
 
 export { default } from './page';

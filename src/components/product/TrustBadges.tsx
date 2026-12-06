@@ -15,27 +15,27 @@ export function TrustBadges({ warranty }: TrustBadgesProps = {}) {
   const badges = [
     {
       icon: ShieldCheck,
-      title: 'Maison Authenticated',
-      subtitle: '100% Quality-Inspected & Genuine Brand Creation',
-      highlight: 'Verified Unit',
+      title: '280–340gsm Verified',
+      subtitle: 'Heavyweight long-staple combed cotton jersey checked before dispatch',
+      highlight: 'Mill Certified',
     },
     {
       icon: Award,
-      title: warranty || '1-Year Warranty',
-      subtitle: 'Comprehensive Coverage & Dedicated Support Service',
-      highlight: 'Sealed Box Unit',
+      title: warranty || '2.8cm Structured Rib',
+      subtitle: 'Pre-shrunk drop-shoulder boxy cut engineered to retain collar tension',
+      highlight: 'Shape Lock',
     },
     {
       icon: Truck,
-      title: 'Islandwide Fast COD',
-      subtitle: 'Prompt Cash on Delivery Direct to Your Doorstep',
-      highlight: '24-48 Hours Delivery',
+      title: 'Islandwide Express COD',
+      subtitle: 'Sealed in QXYRA frosted garment zip bag straight to your doorstep',
+      highlight: '24–48h Dispatch',
     },
     {
       icon: RotateCcw,
-      title: '7-Day Replacement',
-      subtitle: 'Instant Swap for Verified Hardware Manufacturing Defects',
-      highlight: 'Zero Hassle Policy',
+      title: '7-Day Size Exchange',
+      subtitle: 'Effortless fit swap for another size while tags remain attached',
+      highlight: 'Fit Guarantee',
     },
   ];
 

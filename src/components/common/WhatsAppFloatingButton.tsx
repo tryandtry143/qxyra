@@ -7,12 +7,12 @@ export function WhatsAppFloatingButton() {
   const [isHovered, setIsHovered] = useState(false);
 
   const defaultMsg = encodeURIComponent(
-    `Hello Maison ${BRAND_NAME} Concierge! I would like private assistance with Clothings, Perfumes, sizing, or flacon engraving.`
+    `Hello ${BRAND_NAME} Atelier! I would like assistance with Boxy Oversized Tees, sizing, or delivery.`
   );
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${defaultMsg}`;
 
   return (
-    <aside aria-label="Maison QXYRA Private Client Concierge" className="fixed bottom-[82px] right-3.5 sm:bottom-8 sm:right-8 z-30 flex items-center gap-3">
+    <aside aria-label="QXYRA Streetwear Client Concierge" className="fixed bottom-[82px] right-3.5 sm:bottom-8 sm:right-8 z-30 flex items-center gap-3">
       {/* Tooltip Card on Desktop Hover */}
       <div
         className={`hidden sm:flex flex-col bg-[#0D131F] text-white border border-amber-500/30 shadow-2xl rounded-2xl p-3 text-xs transition-all duration-300 pointer-events-none ${
@@ -21,9 +21,9 @@ export function WhatsAppFloatingButton() {
       >
         <div className="flex items-center gap-2 mb-1">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-semibold text-amber-300 font-serif tracking-wide text-xs">Maison {BRAND_NAME} Concierge</span>
+          <span className="font-semibold text-amber-300 font-serif tracking-wide text-xs">{BRAND_NAME} Fit Concierge</span>
         </div>
-        <p className="text-gray-200 font-light">Private styling &amp; fragrance consultation</p>
+        <p className="text-gray-200 font-light">Boxy tee sizing &amp; drop assistance</p>
         <span className="text-gray-400 font-mono text-[10px] mt-0.5">{WHATSAPP_DISPLAY_NUMBER}</span>
       </div>
 

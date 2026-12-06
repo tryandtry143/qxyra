@@ -39,18 +39,18 @@ export const metadata: Metadata = {
     default: `${BRAND_NAME} | ${BRAND_TAGLINE}`,
     template: `%s | ${BRAND_NAME}`,
   },
-  description: "Maison QXYRA is an ultra-premium luxury house curating bespoke menswear, women's haute couture, and rare artisanal perfumes with complimentary crystal flacon engraving.",
+  description: "QXYRA engineers heavyweight 280–340gsm combed-cotton boxy oversized tees, mineral acid-wash silhouettes, and structured streetwear essentials built to hold form.",
   keywords: [
     "QXYRA",
-    "Qxyra Luxury",
-    "Haute Parfumerie",
-    "Niche Perfumes",
-    "Extrait de Parfum",
-    "Nocturne Oud",
-    "Men's Haute Couture",
-    "Women's Luxury Fashion",
-    "Italian Wool Trench",
-    "Silk Evening Gown"
+    "QXYRA Streetwear",
+    "Boxy Fit T-Shirt",
+    "Oversized Streetwear Tee",
+    "300gsm Heavyweight Cotton Tee",
+    "Acid Wash T-Shirt",
+    "Drop Shoulder Tee Sri Lanka",
+    "Luxury Streetwear Tees",
+    "Heavyweight Blank Tee",
+    "QXYRA Apparel"
   ],
   authors: [{ name: BRAND_FULL_NAME }],
   creator: BRAND_FULL_NAME,
@@ -61,15 +61,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${BRAND_NAME} | ${BRAND_TAGLINE}`,
-    description: "Experience quiet luxury, Italian sartorial craftsmanship, and 38% artisanal perfume extraits from Maison QXYRA.",
+    description: "280–340gsm heavyweight boxy oversized tees, mineral acid-wash silhouettes, and architectural streetwear essentials.",
     url: siteUrl,
     siteName: BRAND_NAME,
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/tees_hero_boxy.jpg",
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME} Haute Couture & Parfumerie`,
+        alt: `${BRAND_NAME} Heavyweight Boxy Streetwear Tees`,
       },
     ],
     locale: "en_US",
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${BRAND_NAME} | ${BRAND_TAGLINE}`,
-    description: "Quiet luxury, bespoke tailoring, and rare artisanal perfumes with complimentary crystal flacon engraving.",
+    description: "Heavyweight 280–340gsm boxy oversized streetwear tees with structured 2.8cm high-rib collars.",
     creator: "@qxyra_official",
-    images: ["/images/hero.jpg"],
+    images: ["/images/tees_hero_boxy.jpg"],
   },
 };
 

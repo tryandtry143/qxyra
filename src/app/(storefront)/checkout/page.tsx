@@ -193,7 +193,7 @@ export default function CheckoutPage() {
       `• *Islandwide Delivery*: FREE (Cash on Delivery)\n` +
       `• *TOTAL CASH TO COLLECT*: ${formattedTotal}\n` +
       `• *Payment Method*: Cash on Delivery (COD) 🚚\n\n` +
-      `Please confirm order verification & dispatch from Methmi Mobile Store.`;
+      `Please confirm order verification & dispatch from QXYRA Streetwear Atelier.`;
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       whatsappMessage
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
         size: it.variant.size || 'Standard',
         quantity: it.quantity,
         price: it.product.salePrice || it.variant.price || it.product.basePrice,
-        image: it.product.images?.[0]?.url || '/images/watch_luxury.jpg',
+        image: it.product.images?.[0]?.url || '/images/tees_hero_boxy.jpg',
       })),
       subtotal,
       promoCode: appliedPromo?.code || null,
@@ -226,7 +226,7 @@ export default function CheckoutPage() {
     };
 
     try {
-      localStorage.setItem('latest_methmi_order', JSON.stringify(orderRecord));
+      localStorage.setItem('latest_qxyra_order', JSON.stringify(orderRecord));
       localStorage.setItem(`order_${orderNumber}`, JSON.stringify(orderRecord));
     } catch (e) {
       console.warn('Could not save order locally', e);
@@ -335,7 +335,7 @@ export default function CheckoutPage() {
                       : item.product.lkrPrice);
                   const lkrItemTotal = lkrUnit != null ? lkrUnit * item.quantity : undefined;
                   const itemImg =
-                    item.product.images?.[0]?.url || '/images/watch_luxury.jpg';
+                    item.product.images?.[0]?.url || '/images/tees_hero_boxy.jpg';
 
                   return (
                     <div key={item.id} className="flex gap-3 text-xs">
@@ -462,7 +462,7 @@ export default function CheckoutPage() {
               <div className="pt-4 border-t border-gray-100 space-y-2 text-[11px] text-gray-600 font-mono">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Methmi Mobile Official Quality</span>
+                  <span>QXYRA Streetwear Official Quality</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Truck className="w-4 h-4 text-emerald-600 shrink-0" />

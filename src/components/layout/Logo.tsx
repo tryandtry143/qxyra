@@ -47,7 +47,7 @@ export function Logo({
       <div className="relative shrink-0 flex items-center justify-center">
         <Image
           src={isLight ? "/images/qxyra_logo_navy.png" : "/images/qxyra_logo_white.png"}
-          alt={`${BRAND_NAME} Luxury House`}
+          alt={`${BRAND_NAME} Streetwear Atelier`}
           width={widthPx}
           height={heightPx}
           priority
@@ -56,12 +56,12 @@ export function Logo({
       </div>
 
       {showText && (
-        <div className="hidden 2xl:flex flex-col border-l border-white/15 pl-3 leading-none justify-center">
-          <span className="text-[9px] tracking-[0.25em] font-medium text-amber-400 uppercase">
-            HAUTE PARFUMERIE
+        <div className="hidden 2xl:flex flex-col border-l border-stone-300/60 dark:border-white/15 pl-3 leading-none justify-center">
+          <span className="text-[9px] tracking-[0.25em] font-medium text-amber-700 dark:text-amber-400 uppercase">
+            HEAVYWEIGHT TEES
           </span>
-          <span className="text-[8px] tracking-[0.18em] font-light text-gray-400 uppercase mt-0.5">
-            &amp; BESPOKE FASHION
+          <span className="text-[8px] tracking-[0.18em] font-light text-slate-500 dark:text-gray-400 uppercase mt-0.5">
+            BOXY SILHOUETTES
           </span>
         </div>
       )}

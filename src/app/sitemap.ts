@@ -3,40 +3,35 @@ import { products, categories } from '@/lib/mock-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://qxyra.com';
-  const currentDate = new Date().toISOString();
 
   const staticRoutes = [
     '',
-    '/clothings',
-    '/perfume',
-    '/watches',
+    '/tees',
     '/store',
-    '/scent-finder',
     '/about',
     '/contact',
-    '/shipping',
-    '/returns',
-    '/privacy',
-    '/terms',
+    '/search',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: currentDate,
+    lastModified: new Date(),
     changeFrequency: 'daily' as const,
-    priority: route === '' ? 1.0 : 0.85,
+    priority: route === '' ? 1 : route === '/tees' ? 0.95 : 0.85,
   }));
 
-  const productRoutes = products.map((product) => ({
-    url: `${baseUrl}/store/${product.slug}`,
-    lastModified: product.updatedAt || currentDate,
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }));
+  const productRoutes = products
+    .filter((p) => p.isActive)
+    .map((product) => ({
+      url: `${baseUrl}/store/${product.slug}`,
+      lastModified: new Date(product.updatedAt),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    }));
 
   const categoryRoutes = categories.map((category) => ({
-    url: `${baseUrl}/${category.slug}`,
-    lastModified: currentDate,
+    url: `${baseUrl}/tees?fit=${category.slug}`,
+    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: 0.8,
+    priority: 0.75,
   }));
 
   return [...staticRoutes, ...productRoutes, ...categoryRoutes];

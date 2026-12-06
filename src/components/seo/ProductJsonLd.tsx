@@ -11,8 +11,8 @@ interface ProductJsonLdProps {
 export function ProductJsonLd({
   product,
   url,
-  categoryName = 'Collections',
-  categoryUrl = 'https://qxyra.com/store',
+  categoryName = 'Streetwear Tees',
+  categoryUrl = 'https://qxyra.com/tees',
 }: ProductJsonLdProps) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://qxyra.com';
   const lkrPrice = Math.round(

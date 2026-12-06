@@ -1,35 +1,32 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { ProductCard } from '@/components/product/ProductCard';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { useProductStore } from '@/store/productStore';
+import { ProductCard } from '@/components/product/ProductCard';
+import { products as fallbackProducts } from '@/lib/mock-data';
 import { useTheme } from '@/context/ThemeContext';
 import { cn } from '@/lib/utils';
 import { BRAND_NAME } from '@/lib/constants';
 import { interleaveByCategory, getCategoryLabel } from '@/lib/catalog-helpers';
 
-type FilterKey =
-  | 'all'
-  | 'clothings'
-  | 'clothings-mens'
-  | 'clothings-womens'
-  | 'clothings-hoodies'
-  | 'clothings-tshirts'
-  | 'perfume'
-  | 'perfume-mens'
-  | 'perfume-womens'
-  | 'watches'
-  | 'watches-smartwatch'
-  | 'watches-mens'
-  | 'watches-womens'
-  | 'watches-automatic'
-  | 'watches-chronograph';
+type TeeFilter = 'all' | 'boxy-tees' | 'heavyweight' | 'acid-wash' | 'graphic';
+
+const filterTabs: { id: TeeFilter; label: string }[] = [
+  { id: 'all', label: 'All Drops' },
+  { id: 'boxy-tees', label: 'Boxy Fit' },
+  { id: 'heavyweight', label: '300gsm+ Heavy' },
+  { id: 'acid-wash', label: 'Acid Wash' },
+  { id: 'graphic', label: 'Graphics' },
+];
 
 export function StorePreview() {
-  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
+  const storeProducts = useProductStore((s) => s.products);
   const [mounted, setMounted] = useState(false);
-  const products = useProductStore((s) => s.products);
+  const [activeFilter, setActiveFilter] = useState<TeeFilter>('all');
+
   const { theme } = useTheme();
   const isLight = mounted && theme === 'light';
 
@@ -37,275 +34,72 @@ export function StorePreview() {
     setMounted(true);
   }, []);
 
-  const activeProducts = useMemo(() => products.filter((p) => p.isActive), [products]);
+  const activeProducts = useMemo(
+    () => (mounted ? storeProducts : fallbackProducts).filter((p) => p.isActive),
+    [mounted, storeProducts]
+  );
 
-  const filteredProducts = useMemo(() => {
-    if (activeFilter === 'all') {
-      return interleaveByCategory(activeProducts);
-    }
-
-    return activeProducts.filter((p) => {
-      if (activeFilter === 'clothings') return p.categoryId === 'clothings';
-      if (activeFilter === 'clothings-mens') return p.categoryId === 'clothings' && p.subcategoryId === 'mens';
-      if (activeFilter === 'clothings-womens') return p.categoryId === 'clothings' && p.subcategoryId === 'womens';
-      if (activeFilter === 'clothings-hoodies') return p.categoryId === 'clothings' && p.subcategoryId === 'hoodies';
-      if (activeFilter === 'clothings-tshirts') return p.categoryId === 'clothings' && p.subcategoryId === 'tshirts';
-      if (activeFilter === 'perfume') return p.categoryId === 'perfume';
-      if (activeFilter === 'perfume-mens') return p.categoryId === 'perfume' && p.subcategoryId === 'mens';
-      if (activeFilter === 'perfume-womens') return p.categoryId === 'perfume' && p.subcategoryId === 'womens';
-      if (activeFilter === 'watches') return p.categoryId === 'watches';
-      if (activeFilter === 'watches-smartwatch') return p.categoryId === 'watches' && p.subcategoryId === 'smartwatch';
-      if (activeFilter === 'watches-mens') return p.categoryId === 'watches' && p.subcategoryId === 'mens';
-      if (activeFilter === 'watches-womens') return p.categoryId === 'watches' && p.subcategoryId === 'womens';
-      if (activeFilter === 'watches-automatic') return p.categoryId === 'watches' && p.subcategoryId === 'automatic';
-      if (activeFilter === 'watches-chronograph') return p.categoryId === 'watches' && p.subcategoryId === 'chronograph';
-      return true;
-    });
-  }, [activeFilter, activeProducts]);
-
-  const clothingsCount = activeProducts.filter((p) => p.categoryId === 'clothings').length;
-  const perfumeCount = activeProducts.filter((p) => p.categoryId === 'perfume').length;
-  const watchesCount = activeProducts.filter((p) => p.categoryId === 'watches').length;
+  const displayedProducts = useMemo(() => {
+    const filtered =
+      activeFilter === 'all'
+        ? activeProducts
+        : activeProducts.filter((p) => p.categoryId === activeFilter);
+    return activeFilter === 'all' ? interleaveByCategory(filtered) : filtered;
+  }, [activeProducts, activeFilter]);
 
   return (
     <section
       className={cn(
-        "py-12 sm:py-20 lg:py-24 border-b transition-colors",
-        isLight ? "bg-[#F9F8F6] border-stone-200" : "bg-[#070A0F] border-white/5"
+        'py-14 sm:py-22 transition-colors',
+        isLight ? 'bg-[#F5F3EE] text-slate-900' : 'bg-[#07080B] text-white'
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-amber-400">
-                Curated Mixed Gallery
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        {/* Section Header + Category Filters */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-stone-200 dark:border-white/10 pb-6">
+          <div className="space-y-1.5">
+            <span
+              className={cn(
+                'text-[10px] sm:text-xs uppercase tracking-[0.25em] font-semibold block',
+                isLight ? 'text-amber-700' : 'text-amber-400'
+              )}
+            >
+              Curated Drop Catalog
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">
+              {BRAND_NAME}{' '}
+              <span className={cn('italic', isLight ? 'text-amber-700' : 'text-amber-400')}>
+                Streetwear Rotation
               </span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-serif font-light tracking-tight text-white">
-              All {BRAND_NAME} <span className="italic text-amber-300">Creations</span>
             </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed font-light">
-              Browse bespoke Clothings, Artisanal Perfumes, and Fine Watches showcased together in one unified maison feed—or enter each dedicated salon.
-            </p>
           </div>
 
-          <Link
-            href="/store"
-            className="self-start md:self-end text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium text-amber-300 hover:text-amber-200 inline-flex items-center gap-2 group pb-1 border-b border-amber-400/30 hover:border-amber-300"
-          >
-            <span>Explore Full Catalog</span>
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
-        </div>
-
-        {/* Primary Categories & Subcategory Tabs */}
-        <div className="space-y-2.5 sm:space-y-3">
-          {/* Main 4-Pillar Tabs: Fits cleanly in 1 row even on 360px phones */}
-          <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 sm:gap-2 pb-1.5 border-b border-white/10 w-full sm:w-auto">
-            <button
-              onClick={() => setActiveFilter('all')}
-              className={cn(
-                "px-1 sm:px-4 py-2 sm:py-2.5 text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.14em] font-medium transition-all whitespace-nowrap rounded-lg cursor-pointer text-center",
-                activeFilter === 'all'
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : "text-gray-300 hover:text-white hover:bg-white/5"
-              )}
-            >
-              All ({activeProducts.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('clothings')}
-              className={cn(
-                "px-1 sm:px-4 py-2 sm:py-2.5 text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.14em] font-medium transition-all whitespace-nowrap rounded-lg cursor-pointer text-center",
-                activeFilter === 'clothings' || activeFilter.startsWith('clothings-')
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : "text-gray-300 hover:text-white hover:bg-white/5"
-              )}
-            >
-              Clothings ({clothingsCount})
-            </button>
-            <button
-              onClick={() => setActiveFilter('watches')}
-              className={cn(
-                "px-1 sm:px-4 py-2 sm:py-2.5 text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.14em] font-medium transition-all whitespace-nowrap rounded-lg cursor-pointer text-center",
-                activeFilter === 'watches' || activeFilter.startsWith('watches-')
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : "text-gray-300 hover:text-white hover:bg-white/5"
-              )}
-            >
-              Watches ({watchesCount})
-            </button>
-            <button
-              onClick={() => setActiveFilter('perfume')}
-              className={cn(
-                "px-1 sm:px-4 py-2 sm:py-2.5 text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.14em] font-medium transition-all whitespace-nowrap rounded-lg cursor-pointer text-center",
-                activeFilter === 'perfume' || activeFilter.startsWith('perfume-')
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : "text-gray-300 hover:text-white hover:bg-white/5"
-              )}
-            >
-              Perfume ({perfumeCount})
-            </button>
+          {/* Responsive Filter Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveFilter(tab.id)}
+                className={cn(
+                  'px-4 py-2 rounded-xl text-xs uppercase tracking-[0.14em] transition-all whitespace-nowrap shrink-0 cursor-pointer font-medium',
+                  activeFilter === tab.id
+                    ? 'bg-amber-400 text-black font-semibold shadow'
+                    : isLight
+                    ? 'bg-white border border-stone-200 text-slate-700 hover:border-amber-600'
+                    : 'bg-white/5 border border-white/10 text-stone-300 hover:border-amber-400/50'
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
-
-          {/* Subcategory Secondary Pills */}
-          {(activeFilter === 'clothings' || activeFilter.startsWith('clothings-')) && (
-            <div className="flex items-center gap-2 overflow-x-auto py-1.5 no-scrollbar animate-in fade-in">
-              <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mr-1 shrink-0">Clothings:</span>
-              <button
-                onClick={() => setActiveFilter('clothings-mens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'clothings-mens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Men&apos;s
-              </button>
-              <button
-                onClick={() => setActiveFilter('clothings-womens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'clothings-womens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Women&apos;s
-              </button>
-              <button
-                onClick={() => setActiveFilter('clothings-hoodies')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'clothings-hoodies'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Hoodies (450gsm)
-              </button>
-              <button
-                onClick={() => setActiveFilter('clothings-tshirts')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'clothings-tshirts'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                T-Shirts (280gsm)
-              </button>
-              <Link href="/clothings" className="text-[11px] font-mono text-amber-400 underline ml-2 whitespace-nowrap shrink-0">
-                Full Salon →
-              </Link>
-            </div>
-          )}
-
-          {(activeFilter === 'perfume' || activeFilter.startsWith('perfume-')) && (
-            <div className="flex items-center gap-2 overflow-x-auto py-1.5 no-scrollbar animate-in fade-in">
-              <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mr-1 shrink-0">Perfumes:</span>
-              <button
-                onClick={() => setActiveFilter('perfume-mens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'perfume-mens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Men&apos;s Perfumes (Oud &amp; Woods)
-              </button>
-              <button
-                onClick={() => setActiveFilter('perfume-womens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'perfume-womens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Women&apos;s Perfumes (Rose &amp; Amber)
-              </button>
-              <Link href="/perfume" className="text-[11px] font-mono text-amber-400 underline ml-2 whitespace-nowrap shrink-0">
-                Full Parfumerie →
-              </Link>
-            </div>
-          )}
-
-          {(activeFilter === 'watches' || activeFilter.startsWith('watches-')) && (
-            <div className="flex items-center gap-2 overflow-x-auto py-1.5 no-scrollbar animate-in fade-in">
-              <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mr-1 shrink-0">Watches:</span>
-              <button
-                onClick={() => setActiveFilter('watches-smartwatch')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'watches-smartwatch'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Smartwatches
-              </button>
-              <button
-                onClick={() => setActiveFilter('watches-mens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'watches-mens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Men&apos;s
-              </button>
-              <button
-                onClick={() => setActiveFilter('watches-womens')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'watches-womens'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Women&apos;s
-              </button>
-              <button
-                onClick={() => setActiveFilter('watches-automatic')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'watches-automatic'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Automatic
-              </button>
-              <button
-                onClick={() => setActiveFilter('watches-chronograph')}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  activeFilter === 'watches-chronograph'
-                    ? "bg-white text-black font-bold"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                Chronograph
-              </button>
-              <Link href="/watches" className="text-[11px] font-mono text-amber-400 underline ml-2 whitespace-nowrap shrink-0">
-                Full Vault →
-              </Link>
-            </div>
-          )}
         </div>
 
-        {/* Product Grid: 2-Column Editorial Mixed Feed on Mobile */}
-        {filteredProducts.length > 0 ? (
+        {/* Live Product Grid OR Clean Empty Drop 01 Lookbook */}
+        {displayedProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-            {filteredProducts.map((product) => (
+            {displayedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -316,61 +110,72 @@ export function StorePreview() {
         ) : (
           <div
             className={cn(
-              "py-14 sm:py-20 text-center border border-dashed rounded-2xl p-6 sm:p-12 space-y-3 sm:space-y-4 transition-colors",
-              isLight ? "bg-white border-stone-300" : "bg-[#090E17]/60 border-amber-500/25"
+              'rounded-3xl border p-6 sm:p-10 grid lg:grid-cols-12 gap-6 items-center transition-colors',
+              isLight
+                ? 'bg-white border-stone-200 shadow-lg shadow-stone-200/40'
+                : 'bg-[#0C0F16] border-white/10'
             )}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto text-xl sm:text-2xl shadow-lg">
-              ✦
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-500 text-[10px] font-mono uppercase tracking-widest font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                <span>Drop 01 Vault Staged</span>
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-serif font-light tracking-tight">
+                Streetwear Tee Pieces Arriving Momentarily
+              </h3>
+              <p
+                className={cn(
+                  'text-xs sm:text-sm font-light leading-relaxed max-w-xl',
+                  isLight ? 'text-slate-600' : 'text-stone-400'
+                )}
+              >
+                The storefront is 100% calibrated for QXYRA oversized boxy tees, 300gsm+ combed heavyweight releases, and acid-washed drops. Upcoming tee releases will populate here with instant LKR pricing and size variants as soon as stock opens.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link
+                  href="/tees"
+                  className="px-6 py-3 rounded-xl bg-amber-400 text-black text-xs uppercase tracking-[0.18em] font-semibold hover:bg-amber-300 transition-colors inline-flex items-center gap-2"
+                >
+                  <span>Explore Lookbook Silhouettes</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/#fit-studio"
+                  className={cn(
+                    'px-5 py-3 rounded-xl border text-xs uppercase tracking-[0.18em] font-medium transition-colors',
+                    isLight
+                      ? 'border-stone-300 text-slate-800 hover:border-amber-600'
+                      : 'border-white/15 text-white hover:border-amber-400'
+                  )}
+                >
+                  Check Your Boxy Fit Size
+                </Link>
+              </div>
             </div>
-            <h3 className="font-serif text-xl sm:text-3xl text-white font-light tracking-tight">
-              Boutique Collection Curating
-            </h3>
-            <p className="text-xs sm:text-sm text-gray-400 font-light max-w-md mx-auto leading-relaxed">
-              Maison {BRAND_NAME} is currently preparing new Clothings, Perfumes, and Watches for the mixed showcase.
-            </p>
+
+            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10">
+                <Image
+                  src="/images/tees_atelier_fit.jpg"
+                  alt="Bone Chalk 320gsm Boxy Tee"
+                  fill
+                  sizes="240px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10">
+                <Image
+                  src="/images/tees_acid_wash.jpg"
+                  alt="Mineral Acid Wash Drop Shoulder Tee"
+                  fill
+                  sizes="240px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
         )}
-
-        {/* Bottom Editorial Callout with Direct Links to All 3 Houses */}
-        <div
-          className={cn(
-            "p-6 sm:p-10 rounded-2xl border flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 text-center lg:text-left transition-colors",
-            isLight
-              ? "bg-white border-stone-200 shadow-sm"
-              : "border-amber-500/20 bg-gradient-to-r from-amber-500/10 via-[#0B101A] to-[#0B101A]"
-          )}
-        >
-          <div className="space-y-1.5">
-            <h4 className="font-serif text-xl sm:text-2xl text-white font-light">
-              Explore Each Maison Universe Individually
-            </h4>
-            <p className="text-xs sm:text-sm text-gray-400 font-light">
-              Immerse yourself in our tailored fashion salon, floral Grasse parfumerie, or Swiss-inspired watch vault.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
-            <Link
-              href="/clothings"
-              className="px-3 sm:px-5 py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium border border-white/20 text-white rounded-xl sm:rounded hover:border-amber-400 hover:text-amber-300 transition-colors text-center whitespace-nowrap"
-            >
-              Clothings
-            </Link>
-            <Link
-              href="/watches"
-              className="px-3 sm:px-5 py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-semibold bg-amber-400 text-black rounded-xl sm:rounded hover:bg-amber-300 transition-colors shadow text-center whitespace-nowrap"
-            >
-              Watches
-            </Link>
-            <Link
-              href="/perfume"
-              className="px-3 sm:px-5 py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium border border-rose-400/35 text-rose-200 rounded-xl sm:rounded hover:border-amber-400 hover:text-amber-300 transition-colors text-center whitespace-nowrap"
-            >
-              Perfume
-            </Link>
-          </div>
-        </div>
-
       </div>
     </section>
   );

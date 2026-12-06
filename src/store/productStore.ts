@@ -63,7 +63,7 @@ export const useProductStore = create<ProductState>()(
       },
     }),
     {
-      name: 'qxyra_products_luxury_v5',
+      name: 'qxyra_streetwear_v1',
       merge: (persistedState: any, currentState) => {
         return {
           ...currentState,

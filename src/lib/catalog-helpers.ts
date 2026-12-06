@@ -2,47 +2,52 @@ import { BRAND_NAME } from '@/lib/constants';
 import { Product } from '@/types';
 
 /**
- * Interleaves active products across the 3 primary Maison pillars (Clothings, Perfume, Watches)
- * so mixed "All Creations" galleries surface a balanced luxury variety.
+ * Interleaves active streetwear tees across primary QXYRA silhouettes
+ * so mixed "All Drops" galleries surface a balanced drop variety.
  */
 export function interleaveByCategory(items: Product[]): Product[] {
-  const buckets: Record<'clothings' | 'perfume' | 'watches' | 'other', Product[]> = {
-    clothings: [],
-    perfume: [],
-    watches: [],
+  const buckets: Record<'boxy-tees' | 'heavyweight' | 'acid-wash' | 'graphic' | 'other', Product[]> = {
+    'boxy-tees': [],
+    heavyweight: [],
+    'acid-wash': [],
+    graphic: [],
     other: [],
   };
 
   items.forEach((p) => {
-    if (p.categoryId === 'clothings') buckets.clothings.push(p);
-    else if (p.categoryId === 'perfume') buckets.perfume.push(p);
-    else if (p.categoryId === 'watches') buckets.watches.push(p);
+    if (p.categoryId === 'boxy-tees') buckets['boxy-tees'].push(p);
+    else if (p.categoryId === 'heavyweight') buckets.heavyweight.push(p);
+    else if (p.categoryId === 'acid-wash') buckets['acid-wash'].push(p);
+    else if (p.categoryId === 'graphic') buckets.graphic.push(p);
     else buckets.other.push(p);
   });
 
   const mixed: Product[] = [];
   const maxLen = Math.max(
-    buckets.clothings.length,
-    buckets.perfume.length,
-    buckets.watches.length,
+    buckets['boxy-tees'].length,
+    buckets.heavyweight.length,
+    buckets['acid-wash'].length,
+    buckets.graphic.length,
     buckets.other.length
   );
 
   for (let i = 0; i < maxLen; i++) {
-    if (buckets.clothings[i]) mixed.push(buckets.clothings[i]);
-    if (buckets.perfume[i]) mixed.push(buckets.perfume[i]);
-    if (buckets.watches[i]) mixed.push(buckets.watches[i]);
+    if (buckets['boxy-tees'][i]) mixed.push(buckets['boxy-tees'][i]);
+    if (buckets.heavyweight[i]) mixed.push(buckets.heavyweight[i]);
+    if (buckets['acid-wash'][i]) mixed.push(buckets['acid-wash'][i]);
+    if (buckets.graphic[i]) mixed.push(buckets.graphic[i]);
     if (buckets.other[i]) mixed.push(buckets.other[i]);
   }
   return mixed;
 }
 
 /**
- * Maps internal category IDs to editorial Maison department labels.
+ * Maps internal streetwear tee category IDs to editorial department labels.
  */
 export function getCategoryLabel(categoryId: string): string {
-  if (categoryId === 'watches') return 'Haute Horlogerie';
-  if (categoryId === 'perfume') return 'Haute Parfumerie';
-  if (categoryId === 'clothings') return 'Haute Couture';
+  if (categoryId === 'boxy-tees') return 'Boxy Fit';
+  if (categoryId === 'heavyweight') return '300gsm+ Heavyweight';
+  if (categoryId === 'acid-wash') return 'Acid Wash';
+  if (categoryId === 'graphic') return 'Graphic Edition';
   return BRAND_NAME;
 }

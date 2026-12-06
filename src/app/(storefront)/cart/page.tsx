@@ -68,23 +68,23 @@ export default function CartPage() {
             Your shopping bag is currently empty
           </h2>
           <p className="text-gray-400 mb-8 max-w-md mx-auto text-xs sm:text-sm font-light leading-relaxed">
-            Explore Maison {BRAND_NAME} haute couture garments and 38% artisanal perfume extraits crafted in Florence and Grasse.
+            Explore {BRAND_NAME} 280–340gsm heavyweight boxy tees, vintage acid washes, and numbered streetwear editions.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link 
-              href="/store" 
+              href="/tees" 
               className="w-full sm:w-auto inline-block bg-amber-400 text-black px-8 py-3.5 rounded-xl hover:bg-amber-300 font-semibold transition-all duration-300 shadow-lg text-xs uppercase tracking-[0.18em]"
             >
-              Explore Collections
+              Explore Boxy Tees
             </Link>
             <Link 
-              href="/scent-finder" 
+              href="/#fit-studio" 
               className={cn(
                 "w-full sm:w-auto inline-block px-8 py-3.5 rounded-xl border font-medium transition-all duration-300 text-xs uppercase tracking-[0.18em]",
                 isLight ? "border-stone-300 text-slate-800 hover:border-amber-500" : "border-white/20 text-white hover:border-amber-400"
               )}
             >
-              Take Scent Quiz
+              Open Fit &amp; GSM Studio
             </Link>
           </div>
         </div>

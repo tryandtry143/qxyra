@@ -1,82 +1,126 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import {
-  BRAND_NAME,
-  BRAND_TAGLINE,
-  FOOTER_LINKS,
-  SOCIAL_LINKS,
-  STORE_ADDRESS,
-  SUPPORT_EMAIL,
-} from '@/lib/constants';
+import { BRAND_NAME, BRAND_DESCRIPTION, FOOTER_LINKS, SOCIAL_LINKS, SUPPORT_EMAIL } from '@/lib/constants';
 import { Logo } from './Logo';
+import { useTheme } from '@/context/ThemeContext';
+import { cn } from '@/lib/utils';
 
 export function Footer() {
+  const [mounted, setMounted] = useState(false);
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const { theme } = useTheme();
+  const isLight = mounted && theme === 'light';
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
   return (
-    <footer className="bg-[#05070B] text-white pt-12 sm:pt-20 pb-36 lg:pb-10 border-t border-white/10 font-sans">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-        
-        {/* VIP Circle Newsletter Banner */}
-        <div className="mb-10 sm:mb-16 p-5 sm:p-10 rounded-2xl bg-[#090D14] border border-amber-500/20 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-8">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-amber-300 font-semibold">
-              The {BRAND_NAME} Private Client Society
+    <footer
+      className={cn(
+        'border-t transition-colors pb-24 md:pb-12',
+        isLight
+          ? 'bg-[#ECE7DD] border-stone-300 text-slate-700'
+          : 'bg-[#050609] border-white/10 text-stone-400'
+      )}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10 space-y-12">
+        {/* Top VIP Drop Early Access Card */}
+        <div
+          className={cn(
+            'rounded-3xl border p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-colors',
+            isLight
+              ? 'bg-white border-stone-200 shadow-lg shadow-stone-200/50'
+              : 'bg-[#0B0E14] border-white/10'
+          )}
+        >
+          <div className="space-y-2 max-w-xl">
+            <span
+              className={cn(
+                'text-[10px] uppercase tracking-[0.25em] font-semibold block',
+                isLight ? 'text-amber-700' : 'text-amber-400'
+              )}
+            >
+              Private Drop Dispatch
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-light text-white">
-              Private Olfactory Previews & Haute Lookbooks
+            <h3
+              className={cn(
+                'text-2xl sm:text-3xl font-serif font-light',
+                isLight ? 'text-slate-900' : 'text-white'
+              )}
+            >
+              Early Access to 300gsm+ Streetwear Drops
             </h3>
-            <p className="text-gray-400 text-xs sm:text-sm font-light max-w-md">
-              Receive private invitations to limited-batch perfume drops, private tailoring trunk shows, and complimentary seasonal gift sets.
+            <p className="text-xs sm:text-sm font-light leading-relaxed">
+              Receive private restock alerts, numbered boxy-fit releases, and secret archival colorways before public launch.
             </p>
           </div>
 
-          <form className="flex flex-col sm:flex-row w-full md:w-auto max-w-md gap-3" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="email" 
-              placeholder="Enter your email address" 
-              className="bg-black/60 border border-white/15 text-white px-4 py-3 text-xs rounded focus:outline-none focus:border-amber-400 flex-grow placeholder:text-gray-500 font-light"
-              required
-            />
-            <button 
-              type="submit" 
-              className="bg-amber-400 text-black font-semibold px-6 py-3 text-xs uppercase tracking-[0.18em] rounded hover:bg-amber-300 transition-colors whitespace-nowrap shadow-md cursor-pointer"
-            >
-              Request Access
-            </button>
-          </form>
+          {subscribed ? (
+            <div className="px-5 py-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs font-medium">
+              ✓ Added to {BRAND_NAME} Private Drop List
+            </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email address..."
+                className={cn(
+                  'px-4 py-3 rounded-xl border text-xs min-w-[240px] focus:outline-none',
+                  isLight
+                    ? 'bg-stone-50 border-stone-300 text-slate-900 focus:border-amber-600'
+                    : 'bg-[#07080B] border-white/15 text-white focus:border-amber-400'
+                )}
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 rounded-xl bg-amber-400 text-black text-xs uppercase tracking-[0.18em] font-semibold hover:bg-amber-300 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Join Drop List →
+              </button>
+            </form>
+          )}
         </div>
 
-        {/* 5-Column Navigation Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 sm:gap-10 pb-14 border-b border-white/10">
-          
-          {/* Brand Info (2 cols on lg) */}
-          <div className="col-span-2 space-y-4 sm:space-y-5">
+        {/* Navigation Matrix */}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
+          <div className="col-span-2 md:col-span-4 space-y-4">
             <Logo size="md" />
-            <p className="text-gray-400 text-xs leading-relaxed max-w-sm font-light">
-              {BRAND_TAGLINE}. An independent luxury house celebrating the union of Italian sartorial excellence and French haute parfumerie.
-            </p>
-            <div className="space-y-1 text-xs text-gray-400 font-light pt-2">
-              <p className="text-white font-medium">Flagship Maison:</p>
-              <p>{STORE_ADDRESS}</p>
-              <p className="pt-1">Concierge: <span className="text-amber-300">{SUPPORT_EMAIL}</span></p>
-            </div>
+            <p className="text-xs font-light leading-relaxed max-w-xs">{BRAND_DESCRIPTION}</p>
+            <p className="text-[11px] font-mono text-amber-500">{SUPPORT_EMAIL}</p>
           </div>
 
-          {/* Dynamic Link Columns */}
-          {FOOTER_LINKS.map((col, idx) => (
-            <div key={idx} className="space-y-3.5">
-              <h4 className="text-xs uppercase tracking-[0.2em] font-medium text-white">
-                {col.title}
+          {FOOTER_LINKS.map((group) => (
+            <div key={group.title} className="col-span-1 md:col-span-2 space-y-3">
+              <h4
+                className={cn(
+                  'text-[11px] uppercase tracking-[0.2em] font-semibold',
+                  isLight ? 'text-slate-900' : 'text-white'
+                )}
+              >
+                {group.title}
               </h4>
-              <ul className="space-y-2.5">
-                {col.links.map((link, lIdx) => (
-                  <li key={lIdx}>
-                    <Link 
-                      href={link.href} 
-                      className="text-xs text-gray-400 hover:text-amber-300 transition-colors font-light"
+              <ul className="space-y-2 text-xs font-light">
+                {group.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className="hover:text-amber-400 transition-colors"
                     >
-                      {link.label}
+                      {link.name}
                     </Link>
                   </li>
                 ))}
@@ -85,25 +129,30 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Bottom Bar: Copyright & Socials */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-light">
-          <p className="text-center sm:text-left">© {new Date().getFullYear()} {BRAND_NAME} Luxury Group. All rights reserved.</p>
-          
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            {SOCIAL_LINKS.map((soc, idx) => (
+        {/* Bottom Copyright Row */}
+        <div
+          className={cn(
+            'pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]',
+            isLight ? 'border-stone-300 text-slate-500' : 'border-white/10 text-stone-500'
+          )}
+        >
+          <p>
+            © {new Date().getFullYear()} {BRAND_NAME} Streetwear Atelier. All rights reserved.
+          </p>
+          <div className="flex items-center gap-5 uppercase tracking-widest">
+            {SOCIAL_LINKS.map((social) => (
               <a
-                key={idx}
-                href={soc.href}
+                key={social.name}
+                href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-amber-300 transition-colors uppercase tracking-wider text-[11px]"
+                className="hover:text-amber-400 transition-colors"
               >
-                {soc.label}
+                {social.name}
               </a>
             ))}
           </div>
         </div>
-
       </div>
     </footer>
   );

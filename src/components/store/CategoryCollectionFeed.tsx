@@ -14,7 +14,7 @@ export interface SubcategoryTab {
 }
 
 interface CategoryCollectionFeedProps {
-  categoryId: 'clothings' | 'perfume' | 'watches';
+  categoryId: 'boxy-tees' | 'heavyweight' | 'acid-wash' | 'graphic';
   departmentLabel: string;
   sectionEyebrow: string;
   sectionTitle: string;
@@ -65,32 +65,30 @@ function CategoryCollectionFeedInner({
   return (
     <section
       className={cn(
-        "py-12 sm:py-18 border-b transition-colors",
-        isLight ? "bg-[#F9F8F6] border-stone-200" : "bg-[#070A0F] border-white/10"
+        'py-12 sm:py-18 border-b transition-colors',
+        isLight ? 'bg-[#F5F3EE] border-stone-200' : 'bg-[#07080B] border-white/10'
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-9">
-        
-        {/* Header & Item Count */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">
                 {sectionEyebrow}
               </span>
             </div>
             <h2
               className={cn(
-                "text-2xl sm:text-4xl font-serif font-light tracking-tight",
-                isLight ? "text-slate-900" : "text-white"
+                'text-2xl sm:text-4xl font-serif font-light tracking-tight',
+                isLight ? 'text-slate-900' : 'text-white'
               )}
             >
               {sectionTitle}{' '}
-              <span className={cn("italic", isLight ? "text-amber-700" : "text-amber-300")}>
+              <span className={cn('italic', isLight ? 'text-amber-700' : 'text-amber-400')}>
                 {sectionAccent}
               </span>{' '}
-              <span className="text-base sm:text-xl font-mono text-gray-400">
+              <span className="text-base sm:text-xl font-mono text-stone-400">
                 ({displayedProducts.length})
               </span>
             </h2>
@@ -98,14 +96,13 @@ function CategoryCollectionFeedInner({
 
           <Link
             href="/store"
-            className="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-medium text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5 pb-1 border-b border-amber-400/30 self-start sm:self-auto"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-medium text-amber-500 hover:text-amber-400 inline-flex items-center gap-1.5 pb-1 border-b border-amber-500/30 self-start sm:self-auto"
           >
-            <span>View All Creations</span>
+            <span>All Streetwear Drops</span>
             <span>→</span>
           </Link>
         </div>
 
-        {/* Subcategory Horizontal Scroll / Wrap Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {subcategories.map((sub) => {
             const isActive = selectedSub === sub.id;
@@ -115,12 +112,12 @@ function CategoryCollectionFeedInner({
                 type="button"
                 onClick={() => setSelectedSub(sub.id)}
                 className={cn(
-                  "px-4 py-2 rounded-full text-xs font-serif transition-all cursor-pointer whitespace-nowrap shrink-0",
+                  'px-4 py-2 rounded-full text-xs font-serif transition-all cursor-pointer whitespace-nowrap shrink-0',
                   isActive
-                    ? "bg-amber-400 text-black font-bold shadow"
+                    ? 'bg-amber-400 text-black font-bold shadow'
                     : isLight
-                    ? "bg-white border border-stone-200 text-slate-700 hover:border-amber-500"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white hover:border-amber-400/40"
+                    ? 'bg-white border border-stone-200 text-slate-700 hover:border-amber-500'
+                    : 'bg-[#0E121B] border border-white/10 text-stone-300 hover:text-white hover:border-amber-400/40'
                 )}
               >
                 {sub.label}
@@ -129,7 +126,6 @@ function CategoryCollectionFeedInner({
           })}
         </div>
 
-        {/* Product Grid: 2-Col Mobile Editorial Grid */}
         {displayedProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             {displayedProducts.map((product) => (
@@ -143,22 +139,22 @@ function CategoryCollectionFeedInner({
         ) : (
           <div
             className={cn(
-              "py-14 sm:py-20 text-center border border-dashed rounded-2xl p-6 sm:p-12 space-y-4 transition-colors",
-              isLight ? "bg-white border-stone-300" : "bg-[#090E17]/60 border-amber-500/25"
+              'py-14 sm:py-20 text-center border border-dashed rounded-2xl p-6 sm:p-12 space-y-4 transition-colors',
+              isLight ? 'bg-white border-stone-300' : 'bg-[#0C0F16] border-amber-500/25'
             )}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto text-xl sm:text-2xl shadow-lg">
+            <div className="w-12 h-12 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto text-xl shadow-lg">
               ✦
             </div>
             <h3
               className={cn(
-                "font-serif text-xl sm:text-3xl font-light tracking-tight",
-                isLight ? "text-slate-900" : "text-white"
+                'font-serif text-xl sm:text-3xl font-light tracking-tight',
+                isLight ? 'text-slate-900' : 'text-white'
               )}
             >
               {emptyTitle}
             </h3>
-            <p className="text-xs sm:text-sm text-gray-400 font-light max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-400 font-light max-w-md mx-auto leading-relaxed">
               {emptyDescription}
             </p>
             {emptyActionHref && emptyActionLabel && (
@@ -173,7 +169,6 @@ function CategoryCollectionFeedInner({
             )}
           </div>
         )}
-
       </div>
     </section>
   );
@@ -181,7 +176,7 @@ function CategoryCollectionFeedInner({
 
 export function CategoryCollectionFeed(props: CategoryCollectionFeedProps) {
   return (
-    <Suspense fallback={<div className="py-16 text-center text-amber-300 font-serif">Loading Collection...</div>}>
+    <Suspense fallback={<div className="py-16 text-center text-amber-400 font-serif">Loading Drop...</div>}>
       <CategoryCollectionFeedInner {...props} />
     </Suspense>
   );

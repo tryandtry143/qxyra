@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { useProductStore } from '@/store/productStore';
 import { ProductCard } from '@/components/product/ProductCard';
 import { StoreCategoryCard } from '@/components/store/StoreCategoryCard';
@@ -11,16 +12,16 @@ import { cn } from '@/lib/utils';
 import { BRAND_NAME } from '@/lib/constants';
 import { interleaveByCategory, getCategoryLabel } from '@/lib/catalog-helpers';
 
-type MainPillar = 'all' | 'clothings' | 'perfume' | 'watches';
+type TeeCategory = 'all' | 'boxy-tees' | 'heavyweight' | 'acid-wash' | 'graphic';
 
 export function StoreCatalog() {
   const searchParams = useSearchParams();
-  const urlCategory = searchParams.get('category') as MainPillar | null;
+  const urlFit = (searchParams.get('fit') || searchParams.get('category')) as TeeCategory | null;
   const urlSub = searchParams.get('sub');
 
   const storeProducts = useProductStore((s) => s.products);
   const [mounted, setMounted] = useState(false);
-  const [selectedPillar, setSelectedPillar] = useState<MainPillar>(urlCategory || 'all');
+  const [selectedFit, setSelectedFit] = useState<TeeCategory>(urlFit || 'all');
   const [selectedSub, setSelectedSub] = useState<string | null>(urlSub || null);
 
   const { theme } = useTheme();
@@ -28,272 +29,136 @@ export function StoreCatalog() {
 
   useEffect(() => {
     setMounted(true);
-    if (urlCategory) setSelectedPillar(urlCategory);
+    if (urlFit) setSelectedFit(urlFit);
     if (urlSub) setSelectedSub(urlSub);
-  }, [urlCategory, urlSub]);
+  }, [urlFit, urlSub]);
 
   const activeProducts = useMemo(
     () => (mounted ? storeProducts : fallbackProducts).filter((p) => p.isActive),
     [mounted, storeProducts]
   );
 
-  const clothingsProducts = activeProducts.filter((p) => p.categoryId === 'clothings');
-  const perfumeProducts = activeProducts.filter((p) => p.categoryId === 'perfume');
-  const watchesProducts = activeProducts.filter((p) => p.categoryId === 'watches');
+  const boxyCount = activeProducts.filter((p) => p.categoryId === 'boxy-tees').length;
+  const heavyCount = activeProducts.filter((p) => p.categoryId === 'heavyweight').length;
+  const acidCount = activeProducts.filter((p) => p.categoryId === 'acid-wash').length;
+  const graphicCount = activeProducts.filter((p) => p.categoryId === 'graphic').length;
 
   const displayedProducts = useMemo(() => {
     const filtered = activeProducts.filter((p) => {
-      if (selectedPillar !== 'all' && p.categoryId !== selectedPillar) return false;
+      if (selectedFit !== 'all' && p.categoryId !== selectedFit) return false;
       if (selectedSub && p.subcategoryId !== selectedSub) return false;
       return true;
     });
-    return selectedPillar === 'all' ? interleaveByCategory(filtered) : filtered;
-  }, [activeProducts, selectedPillar, selectedSub]);
+    return selectedFit === 'all' ? interleaveByCategory(filtered) : filtered;
+  }, [activeProducts, selectedFit, selectedSub]);
 
   return (
-    <>
-      {/* 3 Primary Category Showcase Banners */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        {/* Banner 1: Clothings */}
+    <div className="space-y-12">
+      {/* 4 Core Streetwear Silhouette Showcase Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <StoreCategoryCard
-          title="Clothings Salon"
-          subtitle="Bespoke Italian virgin wool coats, sculptural silk evening gowns, 450gsm hoodies & 280gsm tees."
-          href="/clothings"
-          image="/images/clothings_editorial_banner.jpg"
-          itemCount={clothingsProducts.length}
+          title="Boxy Fit Tees"
+          subtitle="Dropped shoulders, wider chest block, cropped hem & thick 2.8cm collar ribbing."
+          href="/tees?fit=boxy-tees"
+          image="/images/tees_hero_boxy.jpg"
+          itemCount={boxyCount}
           subcategories={[
-            { name: "Men's Tailoring", href: '/clothings?sub=mens' },
-            { name: "Women's Gowns", href: '/clothings?sub=womens' },
-            { name: "450gsm Hoodies", href: '/clothings?sub=hoodies' },
-            { name: "280gsm T-Shirts", href: '/clothings?sub=tshirts' },
+            { name: 'Essential Boxy', href: '/tees?fit=boxy-tees&sub=essential-boxy' },
+            { name: 'Cropped Architectural', href: '/tees?fit=boxy-tees&sub=cropped-boxy' },
           ]}
         />
 
-        {/* Banner 2: Watches */}
         <StoreCategoryCard
-          title="Watches Vault"
-          subtitle="Precision automatic movements, sapphire crystal chronographs & collector luxury timepieces."
-          href="/watches"
-          image="/images/watch_luxury.jpg"
-          itemCount={watchesProducts.length}
+          title="300gsm+ Heavyweight"
+          subtitle="Dense double-carded loopwheel combed cotton jersey built for structured luxury drape."
+          href="/tees?fit=heavyweight"
+          image="/images/tees_heavyweight_stack.jpg"
+          itemCount={heavyCount}
           subcategories={[
-            { name: "Smartwatches", href: '/watches?sub=smartwatch' },
-            { name: "Men's Watches", href: '/watches?sub=mens' },
-            { name: "Women's Watches", href: '/watches?sub=womens' },
-            { name: "Automatic Calibers", href: '/watches?sub=automatic' },
-            { name: "Chronographs", href: '/watches?sub=chronograph' },
+            { name: '300gsm Signature Core', href: '/tees?fit=heavyweight&sub=300gsm-core' },
+            { name: '340gsm Archival Knit', href: '/tees?fit=heavyweight&sub=340gsm-archival' },
           ]}
         />
 
-        {/* Banner 3: Perfume (Coming Soon) */}
         <StoreCategoryCard
-          title="Perfume Maison"
-          subtitle="Damask rose & 38% pure Extrait de Parfum artisanal fragrances arriving soon with flacon engraving."
-          href="/perfume"
-          image="/images/perfume_floral_banner.jpg"
-          itemCount={perfumeProducts.length}
-          comingSoon={perfumeProducts.length === 0}
+          title="Acid & Vintage Wash"
+          subtitle="Mineral enzyme-washed & sun-faded charcoal palettes with twin-needle yoke stitching."
+          href="/tees?fit=acid-wash"
+          image="/images/tees_acid_wash.jpg"
+          itemCount={acidCount}
           subcategories={[
-            { name: "Coming Soon Preview", href: '/perfume' },
-            { name: "Scent Finder Quiz", href: '/scent-finder' },
+            { name: 'Mineral Enzyme Wash', href: '/tees?fit=acid-wash&sub=mineral-wash' },
+            { name: 'Sun-Faded Slate', href: '/tees?fit=acid-wash&sub=sun-faded' },
+          ]}
+        />
+
+        <StoreCategoryCard
+          title="Graphic Editions"
+          subtitle="Limited release 3D puff-print, tonal embroidery & collector street graphics."
+          href="/tees?fit=graphic"
+          image="/images/tees_atelier_fit.jpg"
+          itemCount={graphicCount}
+          subcategories={[
+            { name: '3D Puff Print', href: '/tees?fit=graphic&sub=puff-print' },
+            { name: 'Tonal Embroidery', href: '/tees?fit=graphic&sub=tonal-embroidery' },
           ]}
         />
       </div>
 
-      {/* Filter and Mixed Grid */}
-      <div className="space-y-6 sm:space-y-8 pt-6 sm:pt-8">
+      {/* Filter & Drop Grid */}
+      <div className="space-y-6 pt-4">
         <div
           className={cn(
-            "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 transition-colors",
-            isLight ? "border-stone-200" : "border-white/10"
+            'flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 transition-colors',
+            isLight ? 'border-stone-200' : 'border-white/10'
           )}
         >
           <div>
             <h2
               className={cn(
-                "text-2xl sm:text-3xl font-serif font-light tracking-wide transition-colors",
-                isLight ? "text-stone-900" : "text-white"
+                'text-2xl sm:text-3xl font-serif font-light tracking-wide',
+                isLight ? 'text-slate-900' : 'text-white'
               )}
             >
-              {selectedPillar === 'all'
-                ? `All Creations (${displayedProducts.length})`
-                : selectedPillar === 'clothings'
-                ? `Clothings (${displayedProducts.length})`
-                : selectedPillar === 'perfume'
-                ? `Perfumes (${displayedProducts.length})`
-                : `Watches (${displayedProducts.length})`}
+              {selectedFit === 'all'
+                ? `All Streetwear Tees (${displayedProducts.length})`
+                : `${getCategoryLabel(selectedFit)} (${displayedProducts.length})`}
             </h2>
-            <p
-              className={cn(
-                "text-xs font-light mt-1 transition-colors",
-                isLight ? "text-stone-600" : "text-gray-400"
-              )}
-            >
-              Curated by Maison {BRAND_NAME}.
+            <p className={cn('text-xs font-light mt-1', isLight ? 'text-slate-500' : 'text-stone-400')}>
+              Engineered by {BRAND_NAME} Atelier.
             </p>
           </div>
 
-          {/* 4-Pillar Grid Tabs on Mobile */}
-          <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 sm:gap-2 pb-1 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                setSelectedPillar('all');
-                setSelectedSub(null);
-              }}
-              className={cn(
-                "px-1 sm:px-4 py-2 rounded-lg text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-wider transition-all cursor-pointer font-medium whitespace-nowrap text-center",
-                selectedPillar === 'all'
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : isLight
-                  ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                  : "text-gray-400 hover:text-white bg-white/5 border border-white/5"
-              )}
-            >
-              All ({activeProducts.length})
-            </button>
-            <button
-              onClick={() => {
-                setSelectedPillar('clothings');
-                setSelectedSub(null);
-              }}
-              className={cn(
-                "px-1 sm:px-4 py-2 rounded-lg text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-wider transition-all cursor-pointer font-medium whitespace-nowrap text-center",
-                selectedPillar === 'clothings'
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : isLight
-                  ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                  : "text-gray-400 hover:text-white bg-white/5 border border-white/5"
-              )}
-            >
-              Clothings ({clothingsProducts.length})
-            </button>
-            <button
-              onClick={() => {
-                setSelectedPillar('watches');
-                setSelectedSub(null);
-              }}
-              className={cn(
-                "px-1 sm:px-4 py-2 rounded-lg text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-wider transition-all cursor-pointer font-medium whitespace-nowrap text-center",
-                selectedPillar === 'watches'
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : isLight
-                  ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                  : "text-gray-400 hover:text-white bg-white/5 border border-white/5"
-              )}
-            >
-              Watches ({watchesProducts.length})
-            </button>
-            <button
-              onClick={() => {
-                setSelectedPillar('perfume');
-                setSelectedSub(null);
-              }}
-              className={cn(
-                "px-1 sm:px-4 py-2 rounded-lg text-[9.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-wider transition-all cursor-pointer font-medium whitespace-nowrap text-center",
-                selectedPillar === 'perfume'
-                  ? "bg-amber-400 text-black font-semibold shadow"
-                  : isLight
-                  ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                  : "text-gray-400 hover:text-white bg-white/5 border border-white/5"
-              )}
-            >
-              Perfume ({perfumeProducts.length})
-            </button>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {[
+              { id: 'all' as TeeCategory, label: `All (${activeProducts.length})` },
+              { id: 'boxy-tees' as TeeCategory, label: `Boxy Fit (${boxyCount})` },
+              { id: 'heavyweight' as TeeCategory, label: `300gsm+ (${heavyCount})` },
+              { id: 'acid-wash' as TeeCategory, label: `Acid Wash (${acidCount})` },
+              { id: 'graphic' as TeeCategory, label: `Graphics (${graphicCount})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setSelectedFit(tab.id);
+                  setSelectedSub(null);
+                }}
+                className={cn(
+                  'px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer font-medium whitespace-nowrap shrink-0',
+                  selectedFit === tab.id
+                    ? 'bg-amber-400 text-black font-semibold shadow'
+                    : isLight
+                    ? 'bg-stone-100 border border-stone-200 text-slate-700 hover:bg-stone-200'
+                    : 'bg-white/5 border border-white/10 text-stone-300 hover:text-white'
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Subcategory Secondary Pills */}
-        {selectedPillar === 'clothings' && (
-          <div className="flex flex-wrap items-center gap-2 py-1 animate-in fade-in">
-            <span className={cn("text-[11px] font-mono uppercase tracking-widest mr-1", isLight ? "text-stone-500 font-semibold" : "text-gray-500")}>
-              Subcategory:
-            </span>
-            {[
-              { id: null, label: 'All Clothings' },
-              { id: 'mens', label: "Men's" },
-              { id: 'womens', label: "Women's" },
-              { id: 'hoodies', label: 'Hoodies (450gsm)' },
-              { id: 'tshirts', label: 'T-Shirts (280gsm)' },
-            ].map((sub) => (
-              <button
-                key={sub.label}
-                onClick={() => setSelectedSub(sub.id)}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer",
-                  selectedSub === sub.id
-                    ? "bg-amber-400 text-black font-bold shadow"
-                    : isLight
-                    ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                {sub.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {selectedPillar === 'perfume' && (
-          <div className="flex flex-wrap items-center gap-2 py-1 animate-in fade-in">
-            <span className={cn("text-[11px] font-mono uppercase tracking-widest mr-1", isLight ? "text-stone-500 font-semibold" : "text-gray-500")}>
-              Subcategory:
-            </span>
-            {[
-              { id: null, label: 'All Perfumes' },
-              { id: 'mens', label: "Men's Perfume (Oud & Woods)" },
-              { id: 'womens', label: "Women's Perfume (Rose & Amber)" },
-            ].map((sub) => (
-              <button
-                key={sub.label}
-                onClick={() => setSelectedSub(sub.id)}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer",
-                  selectedSub === sub.id
-                    ? "bg-amber-400 text-black font-bold shadow"
-                    : isLight
-                    ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                {sub.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {selectedPillar === 'watches' && (
-          <div className="flex flex-wrap items-center gap-2 py-1 animate-in fade-in">
-            <span className={cn("text-[11px] font-mono uppercase tracking-widest mr-1", isLight ? "text-stone-500 font-semibold" : "text-gray-500")}>
-              Subcategory:
-            </span>
-            {[
-              { id: null, label: 'All Watches' },
-              { id: 'smartwatch', label: 'Smartwatches' },
-              { id: 'mens', label: "Men's Watches" },
-              { id: 'womens', label: "Women's Watches" },
-              { id: 'automatic', label: 'Automatic' },
-              { id: 'chronograph', label: 'Chronograph' },
-            ].map((sub) => (
-              <button
-                key={sub.label}
-                onClick={() => setSelectedSub(sub.id)}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-serif transition-colors cursor-pointer",
-                  selectedSub === sub.id
-                    ? "bg-amber-400 text-black font-bold shadow"
-                    : isLight
-                    ? "bg-stone-100 border border-stone-200 text-stone-700 hover:bg-stone-200"
-                    : "bg-[#0D121D] border border-white/10 text-gray-300 hover:text-white"
-                )}
-              >
-                {sub.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Products Grid */}
         {displayedProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             {displayedProducts.map((product) => (
@@ -307,22 +172,35 @@ export function StoreCatalog() {
         ) : (
           <div
             className={cn(
-              "py-14 sm:py-20 text-center border border-dashed rounded-2xl p-6 sm:p-12 space-y-3 sm:space-y-4 transition-colors",
-              isLight ? "bg-white border-stone-300" : "bg-[#090E17]/60 border-amber-500/25"
+              'py-14 sm:py-20 text-center border border-dashed rounded-2xl p-6 sm:p-12 space-y-4 transition-colors',
+              isLight ? 'bg-white border-stone-300 text-slate-900' : 'bg-[#0C0F16] border-amber-500/25 text-white'
             )}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto text-xl sm:text-2xl shadow-lg">
+            <div className="w-12 h-12 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 flex items-center justify-center mx-auto text-xl">
               ✦
             </div>
-            <h3 className="font-serif text-xl sm:text-3xl text-white font-light tracking-tight">
-              Boutique Collection Curating
+            <h3 className="font-serif text-xl sm:text-3xl font-light tracking-tight">
+              Streetwear Drop 01 Staged
             </h3>
-            <p className="text-xs sm:text-sm text-gray-400 font-light max-w-md mx-auto leading-relaxed">
-              New arrivals across Clothings, Perfumes, and Watches are currently being registered into the catalog.
+            <p
+              className={cn(
+                'text-xs sm:text-sm font-light max-w-md mx-auto leading-relaxed',
+                isLight ? 'text-slate-600' : 'text-stone-400'
+              )}
+            >
+              Oversized boxy fit, 300gsm heavyweight, and mineral acid-wash tees are ready to populate here once stock items are uploaded.
             </p>
+            <div className="pt-2">
+              <Link
+                href="/#fit-studio"
+                className="inline-block px-6 py-2.5 rounded-xl bg-amber-400 text-black text-xs uppercase tracking-[0.18em] font-semibold hover:bg-amber-300 transition-colors"
+              >
+                Check Fit &amp; GSM Studio →
+              </Link>
+            </div>
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

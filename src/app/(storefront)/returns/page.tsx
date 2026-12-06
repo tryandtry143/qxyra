@@ -1,58 +1,61 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { BRAND_NAME } from '@/lib/constants';
+import { BRAND_NAME, SUPPORT_EMAIL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: `Refund & Return Policy | ${BRAND_NAME}`,
-  description: `30-Day satisfaction guarantee, returns, exchanges, and refund procedures at ${BRAND_NAME}.`,
+  title: `7-Day Size Exchange & Returns | ${BRAND_NAME}`,
+  description: `Hassle-free 7-day size exchanges and quality returns at ${BRAND_NAME}.`,
 };
 
 export default function ReturnsPolicyPage() {
   return (
-    <div className="bg-[#0A0A0A] text-gray-300 min-h-screen py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8 bg-[#141820] p-8 sm:p-12 rounded-2xl border border-gray-800">
+    <div className="min-h-screen py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto space-y-8 bg-white dark:bg-[#0D1017] text-slate-700 dark:text-gray-300 p-6 sm:p-12 rounded-2xl border border-stone-200 dark:border-white/10 shadow-xl">
         <div>
-          <span className="text-xs uppercase tracking-widest text-brand-gold font-semibold">Buyer Protection Guarantee</span>
-          <h1 className="text-3xl sm:text-4xl font-heading font-light text-white mt-1">Refund & Return Policy</h1>
-          <p className="text-gray-400 text-xs mt-2">30-Day Money-Back Guarantee</p>
+          <span className="text-[11px] uppercase tracking-[0.22em] text-amber-700 dark:text-amber-400 font-semibold">
+            Client Confidence Guarantee
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-serif font-light text-slate-900 dark:text-white mt-1.5">
+            Size Exchanges &amp; Returns
+          </h1>
+          <p className="text-slate-500 dark:text-gray-400 text-xs mt-2">
+            Simple 7-Day Fit Swap Policy
+          </p>
         </div>
 
-        <div className="space-y-6 text-sm leading-relaxed text-gray-300">
+        <div className="space-y-6 text-sm leading-relaxed">
           <section className="space-y-2">
-            <h2 className="text-lg font-medium text-white">1. 30-Day Return Window</h2>
+            <h2 className="text-lg font-medium text-slate-900 dark:text-white">
+              1. 7-Day Boxy Fit Exchange Window
+            </h2>
             <p>
-              We want you to be completely satisfied with your purchase. If you receive an item that is defective, damaged in transit, or significantly different from description, you may request a return or full refund within 30 days of receiving your item.
+              Boxy oversized silhouettes fit differently depending on shoulder drape preference. If you wish to swap sizes (e.g. Size M to Size L) or received a damaged garment, request an exchange within 7 days of delivery.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-medium text-white">2. Eligibility for Refunds & Replacements</h2>
-            <ul className="list-disc pl-5 space-y-1 text-gray-400">
-              <li>Item arrived damaged, malfunctioning, or broken.</li>
-              <li>Incorrect variant or wrong item received.</li>
-              <li>Package failed to arrive within the guaranteed delivery timeframe (lost in transit).</li>
+            <h2 className="text-lg font-medium text-slate-900 dark:text-white">
+              2. Eligibility Conditions
+            </h2>
+            <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-gray-400">
+              <li>Garment must be unworn, unwashed, and free of fragrance or deodorant marks.</li>
+              <li>Original woven neck label, hangtags, and {BRAND_NAME} frosted zip bag must be intact.</li>
+              <li>Manufacturing defect or wrong item/colorway dispatched by our warehouse.</li>
             </ul>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-medium text-white">3. How to Request a Refund</h2>
+            <h2 className="text-lg font-medium text-slate-900 dark:text-white">
+              3. How to Request an Exchange
+            </h2>
             <p>
-              Simply email our support desk at <span className="text-brand-gold">support@methmimobilepvtltd.lk</span> with:
+              Message our WhatsApp concierge or email{' '}
+              <span className="text-amber-700 dark:text-amber-400 font-medium">{SUPPORT_EMAIL}</span> with:
             </p>
-            <ol className="list-decimal pl-5 space-y-1 text-gray-400">
-              <li>Your Methmi Mobile Order Number (e.g. QX-...).</li>
-              <li>A clear photo or video showing the defect or issue.</li>
+            <ol className="list-decimal pl-5 space-y-1 text-slate-600 dark:text-gray-400">
+              <li>Your {BRAND_NAME} Order Number (e.g. QX-...).</li>
+              <li>Requested replacement size or a clear photo if reporting a stitching flaw.</li>
             </ol>
-            <p className="mt-2">
-              Our team reviews requests within 24–48 hours. Once approved, refunds are credited back to your original payment method (Credit card, PayPal, or Bank) within 3–7 business days.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="text-lg font-medium text-white">4. Customer Support</h2>
-            <p>
-              We are dedicated to your peace of mind. For any help regarding returns, please contact us at <span className="text-brand-gold">support@methmimobilepvtltd.lk</span>.
-            </p>
           </section>
         </div>
       </div>

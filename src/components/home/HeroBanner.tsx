@@ -18,16 +18,16 @@ export function HeroBanner() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
           <Link 
-            href="/shop" 
+            href="/tees" 
             className="px-8 py-4 bg-brand-gold text-brand-black font-semibold rounded hover:bg-brand-gold/90 transition-colors shadow-[0_0_20px_rgba(201,168,76,0.3)]"
           >
-            Shop Now
+            Shop Boxy Tees
           </Link>
           <Link 
-            href="/categories" 
+            href="/#fit-studio" 
             className="px-8 py-4 bg-transparent border-2 border-brand-white text-brand-white font-semibold rounded hover:bg-brand-white hover:text-brand-black transition-colors"
           >
-            Explore Collections
+            Open Fit Studio
           </Link>
         </div>
       </div>

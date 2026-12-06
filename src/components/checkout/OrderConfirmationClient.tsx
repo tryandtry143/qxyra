@@ -29,7 +29,7 @@ export function OrderConfirmationClient({ orderId }: OrderConfirmationClientProp
     try {
       const saved =
         localStorage.getItem(`order_${orderId}`) ||
-        localStorage.getItem('latest_methmi_order');
+        localStorage.getItem('latest_qxyra_order');
 
       if (saved) {
         const parsed = JSON.parse(saved);

@@ -87,17 +87,20 @@ export default async function StoreProductDetailPage({ params }: ProductPageProp
   }
 
   // Find category info
-  let catName = 'Collections';
+  let catName = 'All Drops';
   let catHref = '/store';
-  if (product.categoryId === 'clothings') {
-    catName = 'Clothings';
-    catHref = '/clothings';
-  } else if (product.categoryId === 'perfume') {
-    catName = 'Perfume';
-    catHref = '/perfume';
-  } else if (product.categoryId === 'watches') {
-    catName = 'Watches';
-    catHref = '/watches';
+  if (product.categoryId === 'boxy-tees') {
+    catName = 'Boxy Fit Tees';
+    catHref = '/tees?fit=boxy-tees';
+  } else if (product.categoryId === 'heavyweight') {
+    catName = '300gsm+ Heavyweight';
+    catHref = '/tees?fit=heavyweight';
+  } else if (product.categoryId === 'acid-wash') {
+    catName = 'Acid & Vintage Wash';
+    catHref = '/tees?fit=acid-wash';
+  } else if (product.categoryId === 'graphic') {
+    catName = 'Graphic Editions';
+    catHref = '/tees?fit=graphic';
   }
 
   const productReviews = reviews.filter((r) => r.productId === product.id);
