@@ -316,15 +316,19 @@ html.light .bg-black\/80:not(.luxury-media-card *):not(.luxury-media-card) {
 
 /* Protect Dark Photographic Media Overlays in Light Mode */
 html.light .luxury-media-card,
+html.light .luxury-media-card h1,
+html.light .luxury-media-card h2,
 html.light .luxury-media-card h3,
 html.light .luxury-media-card .text-white {
   color: #FFFFFF !important;
 }
-html.light .luxury-media-card .text-gray-200 {
-  color: #E2E8F0 !important;
+html.light .luxury-media-card .text-gray-200,
+html.light .luxury-media-card .text-stone-200 {
+  color: #E7E5E4 !important;
 }
-html.light .luxury-media-card .text-gray-300 {
-  color: #CBD5E1 !important;
+html.light .luxury-media-card .text-gray-300,
+html.light .luxury-media-card .text-stone-300 {
+  color: #D6D3D1 !important;
 }
 html.light .luxury-media-card .text-amber-300,
 html.light .luxury-media-card .text-amber-400 {

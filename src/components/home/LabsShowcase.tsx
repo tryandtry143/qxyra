@@ -377,11 +377,11 @@ export function LabsShowcase() {
                     Recommended QXYRA Size: {recommendedSize}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1 text-[11px] font-mono">
-                  <span>Chest: {activeMeasure.chest}</span>
-                  <span>Length: {activeMeasure.length}</span>
-                  <span>Shoulder: {activeMeasure.shoulder}</span>
-                  <span>Sleeve: {activeMeasure.sleeve}</span>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono">
+                  <span className="whitespace-nowrap">Chest: {activeMeasure.chest}</span>
+                  <span className="whitespace-nowrap">Length: {activeMeasure.length}</span>
+                  <span className="whitespace-nowrap">Shoulder: {activeMeasure.shoulder}</span>
+                  <span className="whitespace-nowrap">Sleeve: {activeMeasure.sleeve}</span>
                 </div>
               </div>
 

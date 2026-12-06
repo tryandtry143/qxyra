@@ -9,7 +9,7 @@ export default function StorefrontLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow pb-16 lg:pb-0">
+      <main className="flex-grow pt-[104px] sm:pt-[112px] pb-20 lg:pb-0">
         {children}
       </main>
       <Footer />

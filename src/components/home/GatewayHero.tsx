@@ -170,7 +170,7 @@ export function GatewayHero() {
 
         {/* MOBILE: Smooth Auto-Changing Lookbook Slider (below md) */}
         <div className="md:hidden space-y-3">
-          <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0B0E14]">
+          <div className="luxury-media-card relative aspect-[4/4.3] w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0B0E14]">
             {slides.map((slide, idx) => {
               const isActive = idx === activeSlide;
               return (
@@ -270,7 +270,7 @@ export function GatewayHero() {
               key={card.id}
               href={card.href}
               className={cn(
-                'group relative aspect-[3/4] rounded-3xl overflow-hidden border transition-all duration-500 shadow-xl',
+                'luxury-media-card group relative aspect-[3/4] rounded-3xl overflow-hidden border transition-all duration-500 shadow-xl',
                 isLight
                   ? 'border-stone-200 hover:border-amber-600 bg-white'
                   : 'border-white/10 hover:border-amber-400/50 bg-[#0D1017]'

@@ -190,7 +190,7 @@ export function TeesCollectionView() {
                     : 'bg-[#0C0F16] border-white/10 hover:border-amber-400/40'
                 )}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="luxury-media-card relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={card.image}
                     alt={card.title}
