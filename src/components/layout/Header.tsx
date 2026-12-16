@@ -59,7 +59,7 @@ export function Header() {
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
               <span className="uppercase tracking-[0.16em] font-medium truncate">
                 <strong className={isLight ? 'text-slate-900' : 'text-white'}>{BRAND_NAME}</strong>{' '}
-                • 280–340GSM BOXY SILHOUETTES
+                • OVERSIZED &amp; BOXY TEES
               </span>
             </div>
 

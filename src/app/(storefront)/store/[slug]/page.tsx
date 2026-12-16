@@ -32,31 +32,30 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const primaryImage = product.images?.[0]?.url || '/images/watch_luxury.jpg';
+  const primaryImage = product.images?.[0]?.url || '/images/tees_hero_boxy.jpg';
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://qxyra.com';
   const canonicalUrl = `${siteUrl}/store/${product.slug}`;
 
-  const defaultCategoryKeywords =
-    product.categoryId === 'watches'
-      ? [
-          product.name,
-          'Smart Watch Sri Lanka',
-          'Luxury Watches Sri Lanka',
-          'Maison QXYRA Watches',
-        ]
-      : product.categoryId === 'clothings'
-      ? [product.name, 'Luxury Clothings Sri Lanka', 'Maison QXYRA Couture']
-      : [product.name, 'Artisanal Parfumerie', 'Maison QXYRA'];
+  const defaultCategoryKeywords = [
+    product.name,
+    'Oversized T-Shirt Sri Lanka',
+    'Boxy Fit Tee Sri Lanka',
+    'Streetwear T-Shirt Colombo',
+    'QXYRA Streetwear',
+  ];
+
+  const pageTitle = product.seoTitle || product.name;
+  const ogTitle = pageTitle.includes('QXYRA') ? pageTitle : `${pageTitle} | QXYRA`;
 
   return {
-    title: product.seoTitle || `${product.name} | Maison QXYRA`,
+    title: pageTitle,
     description: product.seoDescription || product.description,
     keywords: product.seoKeywords || defaultCategoryKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: product.seoTitle || `${product.name} | Maison QXYRA`,
+      title: ogTitle,
       description: product.seoDescription || product.description,
       url: canonicalUrl,
       images: [
@@ -71,7 +70,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     },
     twitter: {
       card: 'summary_large_image',
-      title: product.seoTitle || `${product.name} | Maison QXYRA`,
+      title: ogTitle,
       description: product.seoDescription || product.description,
       images: [primaryImage.startsWith('/') ? `${siteUrl}${primaryImage}` : primaryImage],
     },

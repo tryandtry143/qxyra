@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { BRAND_NAME, SUPPORT_EMAIL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: `7-Day Size Exchange & Returns | ${BRAND_NAME}`,
+  title: `7-Day Size Exchange & Returns`,
   description: `Hassle-free 7-day size exchanges and quality returns at ${BRAND_NAME}.`,
 };
 

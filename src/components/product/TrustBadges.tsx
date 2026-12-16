@@ -15,21 +15,21 @@ export function TrustBadges({ warranty }: TrustBadgesProps = {}) {
   const badges = [
     {
       icon: ShieldCheck,
-      title: '280–340gsm Verified',
-      subtitle: 'Heavyweight long-staple combed cotton jersey checked before dispatch',
-      highlight: 'Mill Certified',
+      title: 'Quality Checked',
+      subtitle: 'Fabric weight, stitching and print inspected before dispatch',
+      highlight: 'Inspected',
     },
     {
       icon: Award,
-      title: warranty || '2.8cm Structured Rib',
-      subtitle: 'Pre-shrunk drop-shoulder boxy cut engineered to retain collar tension',
-      highlight: 'Shape Lock',
+      title: warranty || 'Tailored Oversized Fit',
+      subtitle: 'Relaxed drop-shoulder cut with a clean ribbed crew neck',
+      highlight: 'Oversized Cut',
     },
     {
       icon: Truck,
       title: 'Islandwide Express COD',
       subtitle: 'Sealed in QXYRA frosted garment zip bag straight to your doorstep',
-      highlight: '24–48h Dispatch',
+      highlight: '24–48h',
     },
     {
       icon: RotateCcw,

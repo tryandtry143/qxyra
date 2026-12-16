@@ -129,6 +129,7 @@ export function ProductDetailView({
 
             {/* Ratings & Total Sold */}
             <div className="flex items-center gap-3">
+              {product.rating > 0 && (
               <div
                 className={cn(
                   "flex items-center gap-1 px-3 py-1 rounded-full border",
@@ -140,6 +141,7 @@ export function ProductDetailView({
                 <span className="text-xs font-mono font-bold">{product.rating}</span>
                 <span className="text-amber-500 text-sm leading-none">★</span>
               </div>
+              )}
 
               <a
                 href="#reviews"
@@ -147,7 +149,7 @@ export function ProductDetailView({
               >
                 {productReviewsCount > 0
                   ? `${productReviewsCount} Verified Client Reviews`
-                  : 'Maison Authenticated Creation'}
+                  : 'QXYRA Streetwear Atelier'}
               </a>
 
               {product.totalSold ? (

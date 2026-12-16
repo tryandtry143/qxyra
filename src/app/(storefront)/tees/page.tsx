@@ -4,7 +4,7 @@ import { TeesCollectionView } from '@/components/store/TeesCollectionView';
 import { BRAND_NAME } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: `Boxy Fit & Heavyweight Streetwear Tees | ${BRAND_NAME}`,
+  title: `Boxy Fit & Heavyweight Streetwear Tees`,
   description: `Shop ${BRAND_NAME} 280–340gsm combed-cotton boxy oversized tees, mineral acid-wash silhouettes, and limited graphic editions with islandwide Cash on Delivery.`,
 };
 

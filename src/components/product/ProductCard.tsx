@@ -249,21 +249,25 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
           </div>
         )}
 
-        {/* Rating & Sold count */}
-        <div className="flex items-center gap-1 sm:gap-1.5 mb-2">
-          <div className="flex text-amber-500 text-[9px] sm:text-xs">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <span key={i}>{i < Math.floor(product.rating || 5) ? '★' : '☆'}</span>
-            ))}
-          </div>
-          <span
-            className={cn(
-              "text-[9px] sm:text-[11px] font-mono",
-              isLight ? "text-gray-600 font-medium" : "text-gray-400"
-            )}
-          >
-            ({product.rating?.toFixed(1) || '5.0'})
-          </span>
+        {/* Rating & Sold count (only shown once real ratings exist) */}
+        <div className="flex items-center gap-1 sm:gap-1.5 mb-2 min-h-[14px]">
+          {product.rating > 0 && (
+            <>
+              <div className="flex text-amber-500 text-[9px] sm:text-xs">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i}>{i < Math.floor(product.rating) ? '★' : '☆'}</span>
+                ))}
+              </div>
+              <span
+                className={cn(
+                  "text-[9px] sm:text-[11px] font-mono",
+                  isLight ? "text-gray-600 font-medium" : "text-gray-400"
+                )}
+              >
+                ({product.rating.toFixed(1)})
+              </span>
+            </>
+          )}
           {product.totalSold ? (
             <span
               className={cn(

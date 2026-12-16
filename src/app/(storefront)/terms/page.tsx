@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { BRAND_NAME, SUPPORT_EMAIL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: `Terms of Service | ${BRAND_NAME}`,
+  title: `Terms of Service`,
   description: `Terms and conditions governing purchases and site usage at ${BRAND_NAME}.`,
 };
 
