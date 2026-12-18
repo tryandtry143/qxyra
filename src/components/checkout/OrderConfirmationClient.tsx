@@ -145,8 +145,10 @@ export function OrderConfirmationClient({ orderId }: OrderConfirmationClientProp
                 <span className="font-mono">{format(order.subtotal || 0)}</span>
               </div>
               <div className="flex justify-between text-gray-600">
-                <span>Islandwide Delivery</span>
-                <span className="font-mono font-bold text-emerald-600">FREE</span>
+                <span>Islandwide Delivery (Sri Lanka)</span>
+                <span className="font-mono font-bold text-gray-900">
+                  {order.formattedShipping || 'Rs. 550'}
+                </span>
               </div>
               <div className="flex justify-between items-baseline pt-2 border-t border-gray-100 text-sm">
                 <span className="font-bold text-gray-950">Total Cash to Pay on Delivery</span>

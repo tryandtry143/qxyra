@@ -6,7 +6,7 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { Truck, ShieldCheck, MapPin, Phone, User, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import { ShippingAddressData } from './AddressForm';
-import { WHATSAPP_DISPLAY_NUMBER } from '@/lib/constants';
+import { WHATSAPP_DISPLAY_NUMBER, ISLANDWIDE_DELIVERY_LKR } from '@/lib/constants';
 
 interface OrderReviewProps {
   onPlaceOrder: () => void;
@@ -23,9 +23,10 @@ export function OrderReview({ onPlaceOrder, shippingData, isSubmitting }: OrderR
   const lkrSubtotal = getLkrTotal();
   const discountLkr = appliedPromo ? (appliedPromo.discountLkr || 0) : 0;
   const discountUsd = discountLkr / lkrRate;
-  const shippingCost = 0; // 100% Free islandwide delivery
+  const shippingLkr = items.length > 0 ? ISLANDWIDE_DELIVERY_LKR : 0;
+  const shippingCost = shippingLkr / lkrRate;
   const total = Math.max(0, subtotal - discountUsd + shippingCost);
-  const lkrTotal = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr) : undefined;
+  const lkrTotal = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr + shippingLkr) : undefined;
 
   return (
     <div className="space-y-6">
@@ -163,12 +164,14 @@ export function OrderReview({ onPlaceOrder, shippingData, isSubmitting }: OrderR
               <span className="font-medium text-emerald-700">Prompt / Certis Islandwide Express</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-gray-600">Delivery Fee:</span>
-              <span className="font-bold text-emerald-600">FREE</span>
+              <span className="text-gray-600">Delivery Fee (Sri Lanka):</span>
+              <span className="font-bold text-gray-950 font-mono">
+                {formatProductPrice(shippingCost, shippingLkr)}
+              </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-gray-600">Warranty:</span>
-              <span className="font-medium text-gray-800">1-Year Official Company Warranty</span>
+              <span className="text-gray-600">Exchange Policy:</span>
+              <span className="font-medium text-gray-800">7-Day Size Exchange</span>
             </div>
             {appliedPromo && (
               <div className="pt-2 border-t border-amber-200/70 flex items-center justify-between text-emerald-800 font-bold">

@@ -2,6 +2,7 @@
 
 import { useCartStore } from '@/store/cartStore';
 import { useCurrency } from '@/context/CurrencyContext';
+import { ISLANDWIDE_DELIVERY_LKR } from '@/lib/constants';
 import { getCartEffectiveLkrSubtotal, validatePromoOnServer } from '@/lib/promo-client';
 import Link from 'next/link';
 import { useEffect, useState, useCallback } from 'react';
@@ -27,9 +28,10 @@ export function CartSummary() {
 
   const discountLkr = appliedPromo ? Math.min(appliedPromo.discountLkr || 0, effectiveLkrSubtotal) : 0;
   const discountUsd = discountLkr / lkrRate;
-  const shippingCost = 0; // Islandwide Express COD
+  const shippingLkr = items.length > 0 ? ISLANDWIDE_DELIVERY_LKR : 0;
+  const shippingCost = shippingLkr / lkrRate;
   const totalUsd = Math.max(0, subtotal - discountUsd + shippingCost);
-  const totalLkr = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr) : undefined;
+  const totalLkr = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr + shippingLkr) : undefined;
 
   const [promoInput, setPromoInput] = useState('');
   const [isApplying, setIsApplying] = useState(false);
@@ -115,8 +117,10 @@ export function CartSummary() {
         )}
 
         <div className="flex justify-between text-sm">
-          <span className="text-gray-400">Delivery</span>
-          <span className="font-medium text-emerald-400 font-mono">Complimentary</span>
+          <span className="text-gray-400">Islandwide Delivery (Sri Lanka)</span>
+          <span className="font-medium text-white font-mono">
+            {formatProductPrice(shippingCost, shippingLkr)}
+          </span>
         </div>
       </div>
 

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCurrency } from '@/context/CurrencyContext';
-import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY_NUMBER } from '@/lib/constants';
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY_NUMBER, ISLANDWIDE_DELIVERY_LKR } from '@/lib/constants';
 
 interface ProductActionsProps {
   product: Product;
@@ -38,7 +38,7 @@ export function ProductActions({
 
   const addItem = useCartStore((s) => s.addItem);
   const { isInWishlist, addItem: addWishlist, removeItem: removeWishlist } = useWishlistStore();
-  const { formatProductPrice } = useCurrency();
+  const { formatProductPrice, rates } = useCurrency();
   const isWishlisted = isInWishlist(product.id);
 
   const maxStock = selectedVariant ? selectedVariant.stock : 10;
@@ -73,9 +73,16 @@ export function ProductActions({
     const colorText = selectedVariant?.color ? `\n🎨 *Color*: ${selectedVariant.color}` : '';
     const sizeText = selectedVariant?.size ? `\n📏 *Size*: ${selectedVariant.size}` : '';
     const qtyText = `\n🔢 *Quantity*: ${quantity}`;
-    const totalFormatted = formatProductPrice(
+    const lkrRate = rates?.LKR || 330.41;
+    const itemSubtotalFormatted = formatProductPrice(
       currentPrice * quantity,
       currentLkrPrice != null ? currentLkrPrice * quantity : undefined
+    );
+    const deliveryUsd = ISLANDWIDE_DELIVERY_LKR / lkrRate;
+    const deliveryFormatted = formatProductPrice(deliveryUsd, ISLANDWIDE_DELIVERY_LKR);
+    const grandTotalFormatted = formatProductPrice(
+      currentPrice * quantity + deliveryUsd,
+      currentLkrPrice != null ? currentLkrPrice * quantity + ISLANDWIDE_DELIVERY_LKR : undefined
     );
 
     const message = encodeURIComponent(
@@ -85,8 +92,9 @@ export function ProductActions({
       `${colorText}` +
       `${sizeText}` +
       `${qtyText}\n` +
-      `💰 *Total Price*: ${totalFormatted}\n` +
-      `🚚 *Payment*: Cash on Delivery (COD)\n\n` +
+      `💵 *Item Price*: ${itemSubtotalFormatted}\n` +
+      `🚚 *Islandwide Delivery (Sri Lanka)*: ${deliveryFormatted}\n` +
+      `💰 *Total to Pay (COD)*: ${grandTotalFormatted}\n\n` +
       `Please confirm availability — I will share my name and delivery address to confirm dispatch.`
     );
 

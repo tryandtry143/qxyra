@@ -12,7 +12,7 @@ import {
 } from '@/lib/promo-client';
 import { AddressForm, PaymentForm, OrderReview, CheckoutSteps } from '@/components/checkout';
 import { ShippingAddressData } from '@/components/checkout/AddressForm';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
+import { WHATSAPP_NUMBER, ISLANDWIDE_DELIVERY_LKR } from '@/lib/constants';
 import Image from 'next/image';
 import { ShieldCheck, Truck, Lock, Tag, Loader2, X, Gift } from 'lucide-react';
 
@@ -108,17 +108,19 @@ export default function CheckoutPage() {
     ? Math.min(appliedPromo.discountLkr || 0, effectiveLkrSubtotal)
     : 0;
   const discountUsd = discountLkr / lkrRate;
-  const shippingCost = 0; // 100% Free islandwide delivery
+  const shippingLkr = items.length > 0 ? ISLANDWIDE_DELIVERY_LKR : 0;
+  const shippingCost = shippingLkr / lkrRate;
   const total = Math.max(0, subtotal - discountUsd + shippingCost);
-  const lkrTotal = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr) : undefined;
+  const lkrTotal = lkrSubtotal != null ? Math.max(0, lkrSubtotal - discountLkr + shippingLkr) : undefined;
 
   const handlePlaceOrder = async () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
 
-    const orderNumber = `MM-COD-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderNumber = `QX-COD-${Math.floor(100000 + Math.random() * 900000)}`;
     const formattedTotal = formatProductPrice(total, lkrTotal);
     const formattedSubtotal = formatProductPrice(subtotal, lkrSubtotal);
+    const formattedShipping = formatProductPrice(shippingCost, shippingLkr);
     const formattedDiscount =
       discountLkr > 0 ? formatProductPrice(discountUsd, discountLkr) : '';
     const orderDate = new Date();
@@ -190,7 +192,7 @@ export default function CheckoutPage() {
       `💰 *BILLING & DELIVERY*:\n` +
       `• *Subtotal*: ${formattedSubtotal}\n` +
       `${promoLine}` +
-      `• *Islandwide Delivery*: FREE (Cash on Delivery)\n` +
+      `• *Islandwide Delivery (Sri Lanka)*: ${formattedShipping}\n` +
       `• *TOTAL CASH TO COLLECT*: ${formattedTotal}\n` +
       `• *Payment Method*: Cash on Delivery (COD) 🚚\n\n` +
       `Please confirm order verification & dispatch from QXYRA Streetwear Atelier.`;
@@ -218,6 +220,7 @@ export default function CheckoutPage() {
       discountLkr,
       rewardItemName: appliedPromo?.rewardItemName || null,
       shippingCost,
+      formattedShipping,
       total,
       formattedTotal,
       paymentMethod: 'Cash on Delivery (COD)',
@@ -442,8 +445,10 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex justify-between text-gray-600">
-                  <span>Islandwide Delivery</span>
-                  <span className="font-mono font-bold text-emerald-600">FREE</span>
+                  <span>Islandwide Delivery (Sri Lanka)</span>
+                  <span className="font-mono font-bold text-gray-900">
+                    {formatProductPrice(shippingCost, shippingLkr)}
+                  </span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>Payment Method</span>

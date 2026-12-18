@@ -6,6 +6,7 @@ export const BRAND_DESCRIPTION =
 
 export const CURRENCY_SYMBOL = '$';
 export const CURRENCY_LKR_SYMBOL = 'Rs.';
+export const ISLANDWIDE_DELIVERY_LKR = 550;
 export const FREE_SHIPPING_THRESHOLD = 150;
 export const ITEMS_PER_PAGE = 12;
 
