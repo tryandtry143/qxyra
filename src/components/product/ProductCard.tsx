@@ -41,7 +41,9 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
   const primaryImage =
     activeColorImage ||
     product.images?.[0]?.url ||
-    'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=800';
+    '/images/tees_hero_boxy.jpg';
+  const secondaryImage = !activeColorImage ? product.images?.[1]?.url || null : null;
+  const showSecondary = Boolean(isHovered && secondaryImage);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -86,12 +88,15 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
           : "bg-[#0D131F] border-white/10 hover:border-amber-400/40 shadow-lg hover:shadow-2xl"
       )}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setActiveColorImage(null);
+      }}
     >
-      {/* Image Area - Aspect 4/5 for Haute Couture Silhouette */}
+      {/* Image Area - Exact 1:1 Square Ratio */}
       <div
         className={cn(
-          "relative aspect-[4/5] w-full overflow-hidden transition-colors flex items-center justify-center",
+          "relative aspect-square w-full overflow-hidden transition-colors flex items-center justify-center",
           isLight ? "bg-stone-50 border-b border-stone-100" : "bg-[#080C14] border-b border-white/5"
         )}
       >
@@ -125,15 +130,30 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
           </button>
         </div>
 
-        {/* Product Image */}
+        {/* Product Image (1:1 primary + smooth 2nd-photo hover swap) */}
         <Link href={`/store/${product.slug}`} className="relative block w-full h-full">
           <Image
             src={primaryImage}
-            alt={product.name}
+            alt={product.images?.[0]?.alt || product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            className={cn(
+              "object-cover object-center transition-all duration-500 ease-out",
+              showSecondary ? "opacity-0 scale-105" : "opacity-100 group-hover:scale-105"
+            )}
           />
+          {secondaryImage && (
+            <Image
+              src={secondaryImage}
+              alt={product.images?.[1]?.alt || `${product.name} alternate view`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className={cn(
+                "object-cover object-center transition-all duration-500 ease-out",
+                showSecondary ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              )}
+            />
+          )}
         </Link>
 
         {/* Desktop Quick Add Bar */}
