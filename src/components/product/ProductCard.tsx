@@ -74,7 +74,7 @@ export function ProductCard({ product, categoryName }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     const msg = encodeURIComponent(
-      `Hello Maison QXYRA! I would like to inquire about ordering:\n\n✨ *Piece*: ${product.name}\n💰 *Price*: ${formatProductPrice(displayPrice, displayLkrPrice)}\n\nPlease assist me with availability and ordering.`
+      `Hello QXYRA! I would like to inquire about ordering:\n\n👕 *Item*: ${product.name}\n💰 *Price*: ${formatProductPrice(displayPrice, displayLkrPrice)}\n\nPlease assist me with availability and ordering.`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
   };

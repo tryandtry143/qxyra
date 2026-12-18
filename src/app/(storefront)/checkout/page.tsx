@@ -156,7 +156,7 @@ export default function CheckoutPage() {
         return (
           `${idx + 1}. *${it.product.name}*\n` +
           `   • Color: ${it.variant.color || 'Standard'}\n` +
-          `   • Option: ${it.variant.size || 'Standard'}\n` +
+          `   • Size: ${it.variant.size || 'Standard'}\n` +
           `   • Qty: ${it.quantity}\n` +
           `   • Price: ${lineTotal}`
         );

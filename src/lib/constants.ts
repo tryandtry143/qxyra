@@ -147,9 +147,9 @@ export const FOOTER_LINKS = [
   },
 ];
 
-export const WHATSAPP_NUMBER = '94770000000';
-export const WHATSAPP_DISPLAY_NUMBER = '+94 77 000 0000';
-export const HOTLINE_PHONE = '+94 11 200 0000';
+export const WHATSAPP_NUMBER = '94743031990';
+export const WHATSAPP_DISPLAY_NUMBER = '+94 74 303 1990';
+export const HOTLINE_PHONE = '+94 74 303 1990';
 export const SUPPORT_EMAIL = 'concierge@qxyra.com';
 export const STORE_ADDRESS = 'QXYRA Streetwear Atelier, 42 Ward Place, Colombo 00700, Sri Lanka';
 export const STORE_HOURS = 'Monday – Saturday: 10:00 AM – 8:00 PM | Sunday: By Appointment';

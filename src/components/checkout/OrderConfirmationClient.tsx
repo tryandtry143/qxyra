@@ -43,7 +43,7 @@ export function OrderConfirmationClient({ orderId }: OrderConfirmationClientProp
   }, [orderId]);
 
   const fallbackMessage = encodeURIComponent(
-    `Hello Methmi Mobile! I placed an order with Order Reference #${orderId}. Please confirm stock availability and islandwide Cash on Delivery (COD) dispatch.`
+    `Hello QXYRA! I placed an order with Order Reference #${orderId}. Please confirm stock availability and islandwide Cash on Delivery (COD) dispatch.`
   );
 
   const whatsappHref = order?.whatsappUrl
@@ -66,7 +66,7 @@ export function OrderConfirmationClient({ orderId }: OrderConfirmationClientProp
             Thank you for your order!
           </h1>
           <p className="text-xs sm:text-sm text-gray-600 font-body max-w-lg mx-auto leading-relaxed">
-            Your Cash on Delivery order has been successfully placed. Our team will verify your address and prepare your 100% genuine TRCSL approved package for dispatch.
+            Your order details are ready. Tap the WhatsApp button below to send your full order directly to our team for verification and islandwide Cash on Delivery dispatch.
           </p>
 
           {/* Order Reference Pill */}
