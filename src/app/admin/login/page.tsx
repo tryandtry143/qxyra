@@ -8,7 +8,11 @@ import { Logo } from '@/components/layout/Logo';
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTarget = searchParams.get('redirect') || '/admin';
+  const rawRedirect = searchParams.get('redirect') || '/admin';
+  const redirectTarget =
+    rawRedirect.startsWith('/admin') && !rawRedirect.startsWith('//')
+      ? rawRedirect
+      : '/admin';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,7 +56,7 @@ function LoginForm() {
       if (res.ok && data.success) {
         // Also save user email to local state for convenience
         try {
-          localStorage.setItem('methmi_admin_session', JSON.stringify({
+          localStorage.setItem('qxyra_admin_session', JSON.stringify({
             email: email.trim().toLowerCase(),
             role: 'OWNER_ADMIN',
             authenticatedAt: new Date().toISOString()
@@ -95,49 +99,6 @@ function LoginForm() {
         <p className="text-xs text-gray-400">
           Strict security authentication required. All access attempts are logged and monitored.
         </p>
-      </div>
-
-      {/* Quick Fill Helper Buttons for Store Owner */}
-      <div className="mb-6 p-3.5 rounded-2xl bg-brand-gold/10 border border-brand-gold/30 space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-brand-gold uppercase tracking-wider flex items-center gap-1.5">
-            <span>⚡</span>
-            <span>Quick Login for Store Owner</span>
-          </span>
-          <span className="text-[10px] text-gray-400">One-click auto fill</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('admin@methmimobilepvtltd.lk');
-              setPassword('Methmi@2026');
-              setErrorMessage(null);
-              setIsLocked(false);
-            }}
-            className="p-2.5 rounded-xl bg-black/60 border border-brand-gold/40 hover:border-brand-gold text-left transition-all cursor-pointer group"
-          >
-            <div className="text-[10px] text-gray-400">Official Admin Email</div>
-            <div className="text-xs font-mono font-medium text-white group-hover:text-brand-gold truncate">
-              admin@methmimobilepvtltd.lk
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('deshanvazi@gmail.com');
-              setPassword('Methmi@2026');
-              setErrorMessage(null);
-              setIsLocked(false);
-            }}
-            className="p-2.5 rounded-xl bg-black/60 border border-brand-gold/40 hover:border-brand-gold text-left transition-all cursor-pointer group"
-          >
-            <div className="text-[10px] text-gray-400">Deshan Owner Email</div>
-            <div className="text-xs font-mono font-medium text-white group-hover:text-brand-gold truncate">
-              deshanvazi@gmail.com
-            </div>
-          </button>
-        </div>
       </div>
 
       {/* Error or Lockout Banner */}
@@ -262,7 +223,7 @@ function LoginForm() {
           className="text-xs text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
         >
           <span>←</span>
-          <span>Return to Methmi Mobile Storefront</span>
+          <span>Return to QXYRA Storefront</span>
         </Link>
       </div>
     </div>

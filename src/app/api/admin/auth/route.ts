@@ -1,15 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { 
-  verifyServerCredentials, 
-  signSessionToken, 
-  verifySessionToken, 
-  checkRateLimit, 
-  recordFailedAttempt, 
-  clearRateLimit, 
-  ADMIN_COOKIE_NAME 
+import {
+  verifyServerCredentials,
+  signSessionToken,
+  verifySessionToken,
+  checkRateLimit,
+  recordFailedAttempt,
+  clearRateLimit,
+  isAdminAuthConfigured,
+  ADMIN_COOKIE_NAME,
 } from '@/lib/server-auth';
 
 function getClientIdentifier(request: NextRequest): string {
+  // Prefer Cloudflare's trusted client IP header when deployed on Cloudflare Workers
+  const cfIp = request.headers.get('cf-connecting-ip');
+  if (cfIp) {
+    return cfIp.trim();
+  }
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) {
     return forwarded.split(',')[0].trim();
@@ -42,6 +48,16 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   const ip = getClientIdentifier(request);
+
+  if (!isAdminAuthConfigured()) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Admin portal is locked until server security secrets are configured.',
+      },
+      { status: 503 }
+    );
+  }
 
   // 1. Check Rate Limiting / Lockout Status
   const rateLimit = checkRateLimit(ip);
@@ -113,7 +129,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: 'strict',
       path: '/',
       maxAge: 7 * 24 * 60 * 60, // 7 days
     });
@@ -124,7 +140,7 @@ export async function POST(request: NextRequest) {
     console.error('Admin Auth Error:', error);
     return NextResponse.json({
       success: false,
-      error: error instanceof Error ? error.message : 'Internal server verification error. Please try again.'
+      error: 'Internal server verification error. Please try again.'
     }, { status: 500 });
   }
 }
@@ -142,7 +158,7 @@ export async function DELETE() {
   response.cookies.set(ADMIN_COOKIE_NAME, '', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: 'strict',
     path: '/',
     maxAge: 0,
   });

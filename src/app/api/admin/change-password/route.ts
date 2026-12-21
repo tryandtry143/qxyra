@@ -29,10 +29,10 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    if (newPassword.length < 8) {
+    if (newPassword.length < 12) {
       return NextResponse.json({
         success: false,
-        error: 'New password must be at least 8 characters long for security.'
+        error: 'New password must be at least 12 characters long for security.'
       }, { status: 400 });
     }
 
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(ADMIN_COOKIE_NAME, newToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: 'strict',
       path: '/',
       maxAge: 7 * 24 * 60 * 60,
     });

@@ -1,11 +1,18 @@
 // Universal Web Crypto HMAC and token verification (100% Edge runtime compatible)
 
-export const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || 'methmi_mobile_vault_super_secret_master_key_2026_!@#$%^';
-export const ADMIN_COOKIE_NAME = 'methmi_admin_token';
+export const ADMIN_COOKIE_NAME = 'qxyra_admin_token';
+
+export function getSessionSecret(): string | null {
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (secret && secret.length >= 32) {
+    return secret;
+  }
+  return null;
+}
 
 function toBase64Url(buffer: ArrayBuffer | Uint8Array): string {
   if (typeof Buffer !== 'undefined') {
-    return Buffer.from(buffer as any).toString('base64url');
+    return Buffer.from(buffer as Uint8Array).toString('base64url');
   }
   const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
   let binary = '';
@@ -29,10 +36,29 @@ function fromBase64Url(str: string): string {
   return atob(str);
 }
 
+function timingSafeEqualString(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 /**
- * Sign session token in Edge runtime
+ * Sign session token in Edge runtime (fails closed if ADMIN_SESSION_SECRET is missing)
  */
 export async function signSessionTokenEdge(email: string): Promise<string> {
+  const secret = getSessionSecret();
+  if (!secret) {
+    throw new Error('ADMIN_SESSION_SECRET is not configured');
+  }
+
+  const webCrypto = typeof globalThis !== 'undefined' && globalThis.crypto ? globalThis.crypto : null;
+  if (!webCrypto?.subtle) {
+    throw new Error('Web Crypto API unavailable');
+  }
+
   const now = Date.now();
   const payload = {
     email: email.trim().toLowerCase(),
@@ -41,61 +67,61 @@ export async function signSessionTokenEdge(email: string): Promise<string> {
     exp: now + 7 * 24 * 60 * 60 * 1000, // 7 days
   };
 
-  const payloadJson = JSON.stringify(payload);
   const encoder = new TextEncoder();
-  const payloadB64 = toBase64Url(encoder.encode(payloadJson));
+  const payloadB64 = toBase64Url(encoder.encode(JSON.stringify(payload)));
 
-  const webCrypto = typeof globalThis !== 'undefined' && globalThis.crypto ? globalThis.crypto : null;
-  if (webCrypto?.subtle) {
-    const key = await webCrypto.subtle.importKey(
-      'raw',
-      encoder.encode(SESSION_SECRET),
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
-    const sigBuffer = await webCrypto.subtle.sign('HMAC', key, encoder.encode(payloadB64));
-    const signature = toBase64Url(sigBuffer);
-    return `${payloadB64}.${signature}`;
-  }
-
-  return `${payloadB64}.session_${now}`;
+  const key = await webCrypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sigBuffer = await webCrypto.subtle.sign('HMAC', key, encoder.encode(payloadB64));
+  const signature = toBase64Url(sigBuffer);
+  return `${payloadB64}.${signature}`;
 }
 
 /**
  * Verify session token using Web Crypto HMAC SHA-256 (Used in Next.js middleware)
  */
-export async function verifySessionTokenEdge(token: string | undefined): Promise<{ email: string; role: string; exp: number } | null> {
+export async function verifySessionTokenEdge(
+  token: string | undefined
+): Promise<{ email: string; role: string; exp: number } | null> {
   if (!token || !token.includes('.')) return null;
 
-  const [payloadB64, signatureB64] = token.split('.');
+  const secret = getSessionSecret();
+  if (!secret) return null;
+
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payloadB64, signatureB64] = parts;
   if (!payloadB64 || !signatureB64) return null;
 
   try {
     const encoder = new TextEncoder();
     const webCrypto = typeof globalThis !== 'undefined' && globalThis.crypto ? globalThis.crypto : null;
+    if (!webCrypto?.subtle) return null;
 
-    if (webCrypto?.subtle) {
-      const key = await webCrypto.subtle.importKey(
-        'raw',
-        encoder.encode(SESSION_SECRET),
-        { name: 'HMAC', hash: 'SHA-256' },
-        false,
-        ['sign', 'verify']
-      );
+    const key = await webCrypto.subtle.importKey(
+      'raw',
+      encoder.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
 
-      const sigBuffer = await webCrypto.subtle.sign('HMAC', key, encoder.encode(payloadB64));
-      const expectedSig = toBase64Url(sigBuffer);
+    const sigBuffer = await webCrypto.subtle.sign('HMAC', key, encoder.encode(payloadB64));
+    const expectedSig = toBase64Url(sigBuffer);
 
-      if (expectedSig !== signatureB64) {
-        return null;
-      }
+    if (!timingSafeEqualString(expectedSig, signatureB64)) {
+      return null;
     }
 
     const json = fromBase64Url(payloadB64);
     const payload = JSON.parse(json);
 
-    if (payload.exp && payload.exp < Date.now()) {
+    if (!payload.exp || payload.exp < Date.now()) {
       return null;
     }
 
